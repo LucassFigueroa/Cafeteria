@@ -1,6 +1,8 @@
 package com.cafeteria.coffe.seguridad;
 
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
@@ -37,9 +39,14 @@ public class JwtServicio {
         this.duracion = Duration.ofHours(horas);
     }
 
+    /** HS256 exige 256 bits: cualquier secreto configurado se reduce a 32 bytes con SHA-256. */
     private static byte[] resolverSecreto(String secreto) {
-        if (secreto != null && secreto.getBytes(StandardCharsets.UTF_8).length >= 32) {
-            return secreto.getBytes(StandardCharsets.UTF_8);
+        if (secreto != null && !secreto.isBlank()) {
+            try {
+                return MessageDigest.getInstance("SHA-256").digest(secreto.getBytes(StandardCharsets.UTF_8));
+            } catch (NoSuchAlgorithmException e) {
+                throw new IllegalStateException("SHA-256 no disponible", e);
+            }
         }
         byte[] aleatorio = new byte[48];
         ALEATORIO.nextBytes(aleatorio);

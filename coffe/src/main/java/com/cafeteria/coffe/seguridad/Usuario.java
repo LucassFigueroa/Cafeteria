@@ -46,6 +46,10 @@ public class Usuario {
         return hashPassword;
     }
 
+    public void cambiarHash(String nuevoHash) {
+        this.hashPassword = nuevoHash;
+    }
+
     public String getRol() {
         return rol;
     }

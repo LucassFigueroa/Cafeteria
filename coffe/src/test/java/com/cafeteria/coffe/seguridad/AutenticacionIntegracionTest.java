@@ -87,7 +87,8 @@ class AutenticacionIntegracionTest {
         mvc.perform(get("/api/productos").header("Authorization", "Bearer " + falso))
                 .andExpect(status().isUnauthorized());
 
-        SecretKey propia = Keys.hmacShaKeyFor("clave-solo-para-pruebas-automatizadas-0123456789".getBytes());
+        SecretKey propia = Keys.hmacShaKeyFor(java.security.MessageDigest.getInstance("SHA-256")
+                .digest("clave-solo-para-pruebas-automatizadas-0123456789".getBytes()));
         String vencido = Jwts.builder().subject("admin").claim("rol", "ADMIN")
                 .expiration(new Date(System.currentTimeMillis() - 1000)).signWith(propia).compact();
         mvc.perform(get("/api/productos").header("Authorization", "Bearer " + vencido))

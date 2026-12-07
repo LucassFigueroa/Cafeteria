@@ -5,7 +5,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-/** Crea el administrador inicial si no existe. La contraseña inicial se puede cambiar con COFFEEFLOW_ADMIN_PASSWORD. */
+/** Crea el administrador si no existe y mantiene su contraseña sincronizada con COFFEEFLOW_ADMIN_PASSWORD. */
 @Component
 public class InicializadorUsuarios implements CommandLineRunner {
 
@@ -14,7 +14,7 @@ public class InicializadorUsuarios implements CommandLineRunner {
     private final String passwordInicial;
 
     public InicializadorUsuarios(UsuarioRepository usuarios, PasswordEncoder codificador,
-            @Value("${coffeeflow.admin.password:1234}") String passwordInicial) {
+            @Value("${coffeeflow.admin.password:lucas2005jwt}") String passwordInicial) {
         this.usuarios = usuarios;
         this.codificador = codificador;
         this.passwordInicial = passwordInicial;
@@ -22,8 +22,14 @@ public class InicializadorUsuarios implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (usuarios.findByNombreUsuario("admin").isEmpty()) {
+        var existente = usuarios.findByNombreUsuario("admin");
+        if (existente.isEmpty()) {
             usuarios.save(new Usuario("admin", codificador.encode(passwordInicial), "ADMIN"));
+        } else if (!codificador.matches(passwordInicial, existente.get().getHashPassword())) {
+            // permite rotar la clave cambiando COFFEEFLOW_ADMIN_PASSWORD sin borrar la base de datos
+            Usuario admin = existente.get();
+            admin.cambiarHash(codificador.encode(passwordInicial));
+            usuarios.save(admin);
         }
     }
 }
