@@ -32,14 +32,14 @@ class CP03CerrarSesionTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("CP-03.1 Cerrar sesion elimina coffeeflow_logged y redirige a /login")
+    @DisplayName("CP-03.1 Cerrar sesion elimina el token de sesion y redirige a /login")
     void cerrarSesionEliminaElEstado() {
         new MenuLateral(driver, wait).cerrarSesion();
 
         capturarEvidencia("CP-03_1_sesion_cerrada");
         assertAll("Cierre de sesion",
                 () -> assertTrue(driver.getCurrentUrl().endsWith("/login")),
-                () -> assertNull(ejecutarScript("return localStorage.getItem('coffeeflow_logged');")));
+                () -> assertNull(ejecutarScript("return sessionStorage.getItem('coffeeflow_token');")));
     }
 
     @Test

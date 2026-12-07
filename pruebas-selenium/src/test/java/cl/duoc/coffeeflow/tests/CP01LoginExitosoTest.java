@@ -26,7 +26,8 @@ class CP01LoginExitosoTest extends BaseTest {
         capturarEvidencia("CP-01_1_login_exitoso");
         assertAll("Inicio de sesion",
                 () -> assertTrue(driver.getCurrentUrl().endsWith("/dashboard"), "URL: " + driver.getCurrentUrl()),
-                () -> assertEquals("true", ejecutarScript("return localStorage.getItem('coffeeflow_logged');")),
+                () -> assertEquals(3, String.valueOf(ejecutarScript("return sessionStorage.getItem('coffeeflow_token');")).split("[.]").length,
+                        "El servidor entrega un token JWT (3 partes) y queda en sessionStorage"),
                 () -> assertTrue(new MenuLateral(driver, wait).visible(), "Se muestra el menu de la aplicacion"));
     }
 }

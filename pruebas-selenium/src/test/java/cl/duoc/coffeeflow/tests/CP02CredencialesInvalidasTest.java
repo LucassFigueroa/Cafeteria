@@ -30,7 +30,7 @@ class CP02CredencialesInvalidasTest extends BaseTest {
         assertAll("Rechazo de credenciales",
                 () -> assertEquals("Usuario o contraseña incorrectos.", mensaje),
                 () -> assertTrue(driver.getCurrentUrl().endsWith("/login"), "Debe permanecer en /login"),
-                () -> assertNull(ejecutarScript("return localStorage.getItem('coffeeflow_logged');"),
+                () -> assertNull(ejecutarScript("return sessionStorage.getItem('coffeeflow_token');"),
                         "No debe registrarse la sesion"));
     }
 

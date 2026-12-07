@@ -80,6 +80,12 @@ class Sesion:
     def ls(self, clave):
         return self.d.execute_script("return localStorage.getItem(arguments[0]);", clave)
 
+    def ss(self, clave):
+        return self.d.execute_script("return sessionStorage.getItem(arguments[0]);", clave)
+
+    def set_ss(self, clave, valor):
+        self.d.execute_script("sessionStorage.setItem(arguments[0], arguments[1]);", clave, valor)
+
     def set_ls(self, clave, valor):
         self.d.execute_script("localStorage.setItem(arguments[0], arguments[1]);", clave, valor)
 
@@ -322,7 +328,7 @@ def ru01(r):
     s = r.sesion(ALFA)
     s.login("admin", "clave-erronea", esperar=False)
     error = s.visible("div.login-error").text.strip()
-    ruta, flag = s.ruta_actual(), s.ls("coffeeflow_logged")
+    ruta, flag = s.ruta_actual(), s.ss("coffeeflow_token")
     r.ev(s.shot("AUT-RU-01_1_credenciales_invalidas"))
     t0 = time.perf_counter()
     s.login("admin", "1234")
@@ -331,7 +337,7 @@ def ru01(r):
     ok = error == "Usuario o contraseña incorrectos." and ruta.startswith("/login") and flag is None and t <= 2
     r.fin("Aceptado" if ok else "Rechazado",
           f'Con clave errónea se mostró "{error}", se mantuvo en {ruta} y no se creó sesión '
-          f'(coffeeflow_logged = {flag}). Con admin/1234 se abrió el Dashboard en {t:.2f} s.')
+          f'(token de sesión = {flag}). Con admin/1234 se abrió el Dashboard en {t:.2f} s.')
 
 
 @caso("AUT-RU-02", "Alfa")
@@ -417,7 +423,7 @@ def ru05(r):
     s = r.sesion(ALFA)
     s.login()
     s.cerrar_sesion()
-    flag = s.ls("coffeeflow_logged")
+    flag = s.ss("coffeeflow_token")
     r.ev(s.shot("AUT-RU-05_1_sesion_cerrada"))
     s.d.back()
     time.sleep(1.5)
@@ -431,7 +437,7 @@ def ru05(r):
     r.ev(s.shot("AUT-RU-05_3_url_directa"))
     ok = flag is None and not ve_dash_atras and not ve_dash_url
     r.fin("Aceptado" if ok else "Rechazado",
-          f'Al cerrar sesión volvió a /login y coffeeflow_logged = {flag}. Con "Atrás" quedó en {tras_atras} '
+          f'Al cerrar sesión volvió a /login y token de sesión = {flag}. Con "Atrás" quedó en {tras_atras} '
           f'({"se ve el Dashboard" if ve_dash_atras else "sin acceso"}); escribiendo /dashboard quedó en '
           f'{tras_url} ({"se ve el Dashboard" if ve_dash_url else "sin acceso"}).')
 
@@ -459,8 +465,9 @@ def rs01(r):
 def rs02(r):
     s = r.sesion(BETA)
     s.set_ls("coffeeflow_logged", "true")
+    s.set_ss("coffeeflow_token", "aaa.bbb.ccc")
     s.d.get(BETA + "/dashboard")
-    time.sleep(1.5)
+    time.sleep(2.5)
     ruta = s.ruta_actual()
     entra = bool(s.d.find_elements(CSS, ".stat-card"))
     r.ev(s.shot("AUT-RS-02_1_sesion_falsificada"))
@@ -477,7 +484,7 @@ def rs02(r):
     """)
     ok = not entra and not hallazgos
     r.fin("Aceptado" if ok else "Rechazado",
-          f'Escribiendo coffeeflow_logged="true" en localStorage (sin login) y abriendo /dashboard: quedó en {ruta} '
+          f'Escribiendo coffeeflow_logged="true" en localStorage y un token falso en sessionStorage (sin login) y abriendo /dashboard: quedó en {ruta} '
           f'({"se mostró el Dashboard" if entra else "acceso denegado"}). Revisión del JavaScript descargado: '
           + (f'credenciales encontradas en {"; ".join(hallazgos)}.' if hallazgos else "sin credenciales embebidas."))
 
