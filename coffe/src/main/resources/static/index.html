@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoffeeFlow API</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#222;background:#faf8f5}
+  h1{color:#4b2e1e;margin-bottom:4px} .ok{color:#2e7d32;font-weight:700} .mal{color:#c62828;font-weight:700}
+  fieldset{border:1px solid #d9cfc4;border-radius:8px;margin:14px 0;background:#fff} legend{font-weight:700;color:#4b2e1e}
+  input{padding:7px;margin:3px 6px 3px 0} button{padding:7px 12px;margin:3px 4px 3px 0;border:0;border-radius:6px;background:#4b2e1e;color:#fff;cursor:pointer}
+  button.sec{background:#8a6a55} pre{background:#1e1e1e;color:#d4f7d4;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;min-height:90px}
+  small{color:#666}
+</style>
+</head>
+<body>
+<h1>CoffeeFlow API</h1>
+<p>Estado del servidor: <span id="estado">comprobando…</span></p>
+<p><small>Esta página prueba la API desde el navegador. La clave del usuario <b>admin</b> es la configurada en <code>application.properties</code>.</small></p>
+
+<fieldset><legend>1. Iniciar sesión (POST /api/auth/login)</legend>
+  <input id="u" placeholder="usuario" autocomplete="username">
+  <input id="p" type="password" placeholder="contraseña" autocomplete="current-password">
+  <button id="login">Ingresar</button> <small id="sesion">Sin sesión</small>
+</fieldset>
+
+<fieldset><legend>2. Consultas</legend>
+  <button class="sec" data-ruta="/api/estado" data-auth="no">GET /api/estado</button>
+  <button class="sec" data-ruta="/api/productos" data-auth="no">GET /api/productos sin token (espera 401)</button>
+  <button data-ruta="/api/auth/sesion" data-auth="si">GET /api/auth/sesion</button>
+  <button data-ruta="/api/productos" data-auth="si">GET /api/productos</button>
+  <button data-ruta="/api/ventas" data-auth="si">GET /api/ventas</button>
+</fieldset>
+
+<fieldset><legend>3. Crear datos de prueba</legend>
+  <button id="crear">POST /api/productos (producto de prueba)</button>
+  <button id="vender">POST /api/ventas (vende 1 unidad del último producto)</button>
+</fieldset>
+
+<h3>Respuesta</h3>
+<pre id="salida">Aquí se muestra el código HTTP y la respuesta.</pre>
+
+<script>
+let token = null, ultimoId = null;
+const salida = document.getElementById('salida');
+const mostrar = (titulo, res, cuerpo) => { salida.textContent = `${titulo}\nHTTP ${res.status} ${res.statusText}\n\n${cuerpo}`; };
+async function llamar(metodo, ruta, cuerpo, conToken) {
+  const opciones = { method: metodo, headers: {} };
+  if (cuerpo) { opciones.headers['Content-Type'] = 'application/json'; opciones.body = JSON.stringify(cuerpo); }
+  if (conToken && token) opciones.headers['Authorization'] = 'Bearer ' + token;
+  try {
+    const res = await fetch(ruta, opciones);
+    const texto = await res.text(); let bonito = texto;
+    try { bonito = JSON.stringify(JSON.parse(texto), null, 2); } catch (e) { if (!texto) bonito = '(sin contenido)'; }
+    mostrar(`${metodo} ${ruta}`, res, bonito); return { res, texto };
+  } catch (e) { salida.textContent = `${metodo} ${ruta}\nNo se pudo conectar: ${e.message}`; return null; }
+}
+fetch('/api/estado').then(r => r.json()).then(j => { const e = document.getElementById('estado'); e.textContent = j.estado + ' · ' + j.servicio; e.className = 'ok'; })
+  .catch(() => { const e = document.getElementById('estado'); e.textContent = 'sin respuesta'; e.className = 'mal'; });
+document.getElementById('login').onclick = async () => {
+  const r = await llamar('POST', '/api/auth/login', { usuario: document.getElementById('u').value.trim(), password: document.getElementById('p').value }, false);
+  if (r && r.res.ok) { token = JSON.parse(r.texto).token; document.getElementById('sesion').textContent = 'Sesión iniciada (token de ' + token.length + ' caracteres)'; }
+  else { token = null; document.getElementById('sesion').textContent = 'Sin sesión'; }
+};
+document.querySelectorAll('button[data-ruta]').forEach(b => b.onclick = () => llamar('GET', b.dataset.ruta, null, b.dataset.auth === 'si'));
+document.getElementById('crear').onclick = async () => {
+  const n = 'Prueba ' + Math.floor(Math.random() * 10000);
+  const r = await llamar('POST', '/api/productos', { nombre: n, categoria: 'Prueba', precio: 1500, stock: 10, activo: true }, true);
+  if (r && r.res.ok) ultimoId = JSON.parse(r.texto).id;
+};
+document.getElementById('vender').onclick = () => {
+  if (!ultimoId) { salida.textContent = 'Primero crea un producto de prueba.'; return; }
+  llamar('POST', '/api/ventas', { items: [{ productoId: ultimoId, cantidad: 1 }] }, true);
+};
+</script>
+</body>
+</html>

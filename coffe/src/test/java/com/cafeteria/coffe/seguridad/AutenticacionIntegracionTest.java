@@ -143,4 +143,13 @@ class AutenticacionIntegracionTest {
                 .header("Origin", "http://sitio-malicioso.example").header("Access-Control-Request-Method", "POST"))
                 .andExpect(status().isForbidden());
     }
+
+    @Test
+    @DisplayName("PI-A10 la API se puede abrir desde un navegador: inicio y estado públicos, datos protegidos")
+    void navegador() throws Exception {
+        mvc.perform(get("/").header("Accept", "text/html")).andExpect(status().isOk());
+        mvc.perform(get("/api/estado").header("Accept", "text/html")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value("UP"));
+        mvc.perform(get("/api/productos").header("Accept", "text/html")).andExpect(status().isUnauthorized());
+    }
 }
