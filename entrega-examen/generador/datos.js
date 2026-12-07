@@ -74,6 +74,10 @@ const CASOS = [
   ['PI-A7', 'S6', 'Integración', 'Automática', 'JUnit 5 + MockMvc + H2', 'Cinco intentos fallidos bloquean (429)', 'RNF-05'],
   ['PI-A8', 'S6', 'Integración', 'Automática', 'JUnit 5 + MockMvc + H2', 'Encabezados X-Content-Type-Options y X-Frame-Options', 'RNF-05'],
   ['PI-A9', 'S6', 'Integración', 'Automática', 'JUnit 5 + MockMvc + H2', 'CORS solo admite el origen del front', 'RNF-05'],
+  ['PU-S1', 'S6', 'Unitaria', 'Automática', 'JUnit 5', 'Secreto de firma corto igualmente emite y valida tokens', 'RNF-05'],
+  ['PU-S2', 'S6', 'Unitaria', 'Automática', 'JUnit 5', 'Secretos distintos no validan tokens ajenos', 'RNF-05'],
+  ['PU-S3', 'S6', 'Unitaria', 'Automática', 'JUnit 5 + Mockito', 'Cambiar la clave configurada actualiza al admin', 'RNF-06'],
+  ['PU-S4', 'S6', 'Unitaria', 'Automática', 'JUnit 5 + Mockito', 'Si la clave no cambia, el admin no se modifica', 'RNF-06'],
   ['PU-06', 'S6', 'Unitaria', 'Automática', 'Vitest', 'authGuard: token válido, ausente, falsificado y servidor caído', 'RF-04'],
   ['PU-07', 'S6', 'Unitaria', 'Automática', 'Vitest', 'AuthService: login, errores 401/429/red y cierre de sesión', 'RF-01, RF-02'],
   ['PI-02', 'S6', 'Integración', 'Automática', 'Vitest', 'Login: formulario vacío, token, errores y render sin zone', 'RF-01, RF-02']

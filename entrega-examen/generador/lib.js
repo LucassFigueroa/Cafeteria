@@ -3,8 +3,9 @@
 const D = require('C:/Users/Central Gamer/AppData/Roaming/npm/node_modules/docx');
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle,
-  Footer, PageNumber, ShadingType, HeadingLevel, TableOfContents, PageBreak, VerticalAlign, TabStopType, LevelFormat
+  Footer, PageNumber, ShadingType, HeadingLevel, TableOfContents, PageBreak, VerticalAlign, TabStopType, LevelFormat, ImageRun
 } = D;
+const fs = require('fs');
 
 const CM = 567;
 const FONT = 'Calibri';
@@ -85,6 +86,21 @@ function tabla(encabezados, filas, anchos, opts = {}) {
   });
 }
 
+// Imagen centrada (PNG) escalada al ancho útil; la leyenda va debajo.
+function figura(ruta, anchoMax = 540) {
+  const b = fs.readFileSync(ruta);
+  const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
+  const ancho = Math.min(anchoMax, w), alto = Math.round(h * ancho / w);
+  return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 80, after: 40, line: 240 }, keepNext: true,
+    children: [new ImageRun({ type: 'png', data: b, transformation: { width: ancho, height: alto }, altText: { title: 'Figura', description: ruta, name: 'fig' } })] });
+}
+// Bloque de código monoespaciado
+function codigo(lineas) {
+  return lineas.map((l, i) => new Paragraph({ spacing: { line: 240, after: 0 }, keepLines: true,
+    shading: { type: ShadingType.CLEAR, fill: 'F2F2F2', color: 'auto' },
+    children: [new TextRun({ text: l === '' ? ' ' : l, font: 'Consolas', size: 17 })] }));
+}
+
 function documento(hijos, titulo) {
   return new Document({
     creator: 'Equipo CoffeeFlow', title: titulo, language: 'es-CL',
@@ -108,4 +124,4 @@ function documento(hijos, titulo) {
   });
 }
 
-module.exports = { D, p, h1, h2, h3, punto, leyenda, tabla, documento, runs, FONT, ANCHO, Packer, Paragraph, TextRun, AlignmentType, TableOfContents, PageBreak, CM };
+module.exports = { figura, codigo, D, p, h1, h2, h3, punto, leyenda, tabla, documento, runs, FONT, ANCHO, Packer, Paragraph, TextRun, AlignmentType, TableOfContents, PageBreak, CM };

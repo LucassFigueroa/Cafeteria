@@ -198,7 +198,7 @@ const conclusiones = [
   tabla(['Condición para salida pública', 'Motivo', 'Responsable'], [
     ['C1. Validar en Firefox y en un dispositivo móvil real.', 'No se pudo verificar RNF-03: Firefox no está instalado en el equipo de pruebas.', 'Equipo QA'],
     ['C2. Realizar una prueba Beta con usuarios reales de una cafetería.', 'Todas las pruebas las ejecutó el equipo; falta evidencia de uso por personas sin capacitación.', 'Equipo QA y cliente'],
-    ['C3. Reemplazar la contraseña inicial y definir la clave de firma por entorno.', 'La contraseña inicial de pruebas es conocida; la clave de firma debe provenir de COFFEEFLOW_JWT_SECRET.', 'Desarrollo y operaciones'],
+    ['C3. Reemplazar la contraseña inicial y la clave de firma por secretos propios de cada entorno.', 'Ambos valores tienen un valor por defecto definido por el equipo para el piloto; deben sustituirse con COFFEEFLOW_ADMIN_PASSWORD y COFFEEFLOW_JWT_SECRET antes de la salida pública.', 'Desarrollo y operaciones'],
     ['C4. Migrar el catálogo y las ventas a la API y resolver las alertas residuales de ZAP.', 'Hoy el inventario vive en el navegador; la CSP exige style-src unsafe-inline y las fuentes externas carecen de integridad.', 'Desarrollo']
   ], [38, 44, 18]),
   leyenda('Tabla 20. Condiciones para la salida pública. Fuente: elaboración propia.'),

@@ -10,6 +10,10 @@
                                            "bestValue":  false
                                        },
                                        {
+                                           "metric":  "complexity",
+                                           "value":  "320"
+                                       },
+                                       {
                                            "metric":  "reliability_rating",
                                            "value":  "1.0",
                                            "bestValue":  true
@@ -23,6 +27,10 @@
                                            "metric":  "duplicated_lines_density",
                                            "value":  "0.0",
                                            "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "functions",
+                                           "value":  "196"
                                        },
                                        {
                                            "metric":  "security_rating",
@@ -59,18 +67,36 @@
                                            "bestValue":  true
                                        },
                                        {
+                                           "metric":  "lines_to_cover",
+                                           "value":  "671"
+                                       },
+                                       {
                                            "metric":  "software_quality_reliability_issues",
                                            "value":  "0",
                                            "bestValue":  true
                                        },
                                        {
+                                           "metric":  "uncovered_lines",
+                                           "value":  "40",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "cognitive_complexity",
+                                           "value":  "106",
+                                           "bestValue":  false
+                                       },
+                                       {
                                            "metric":  "ncloc",
-                                           "value":  "4912"
+                                           "value":  "4926"
                                        },
                                        {
                                            "metric":  "software_quality_maintainability_issues",
                                            "value":  "0",
                                            "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "files",
+                                           "value":  "59"
                                        },
                                        {
                                            "metric":  "vulnerabilities",

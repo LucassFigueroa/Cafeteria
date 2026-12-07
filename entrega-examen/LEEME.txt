@@ -1,7 +1,8 @@
-ENTREGA EXAMEN - CoffeeFlow (TCY0101)
-informe/Informe_Examen_CoffeeFlow.pdf   Entregable principal (Plan de pruebas + Resultados + Plan de mejora), 22 paginas
-informe/Informe_Examen_CoffeeFlow.docx  Version editable
-evidencias/                             Salidas reales de cada herramienta (antes/despues)
-generador/                              Scripts que generan el informe (node gen_examen.js)
-Codigo nuevo: coffe/ (backend Spring Boot), front/src/core/services/auth.service.ts, pruebas en front/src/app/examen-integracion.spec.ts
-Pendiente del equipo: ver capitulo 3 (C1 a C4), anexos de la pauta (planillas) y commits.
+ENTREGA EXAMEN - CoffeeFlow (TCY0101) - presentacion 07/12/2026 10:41, sala PN-632
+informe/Informe_Examen_CoffeeFlow.pdf        Informe final (estructura de la plantilla: Informes 1, 2 y 3 + anexos), 26 paginas
+informe/Informe_Examen_CoffeeFlow.docx       Version editable
+presentacion/Presentacion_<nombre>.pptx/.pdf Una presentacion por integrante (plantilla ET), con notas del orador en cada diapositiva
+evidencias/                                  Salidas reales de cada herramienta (antes/despues) y capturas
+generador/                                   Scripts que regeneran informe y presentaciones (gen_final.js, build_pptx.py)
+plantillas/                                  Plantillas entregadas por la docente
+Credenciales de prueba del backend: usuario admin / clave definida en application.properties (cambiar con COFFEEFLOW_ADMIN_PASSWORD y COFFEEFLOW_JWT_SECRET)
