@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
 
 import { Login } from './features/auth/login/login';
@@ -102,27 +104,28 @@ describe('UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT
 
     expect(etiquetas).toEqual(['Nombre', 'Categoría', 'Precio', 'Stock']);
     expect(html.querySelector('.toolbar .search input')?.getAttribute('aria-label')).toBe('Buscar producto');
-    expect(html.querySelector('.toolbar select')?.getAttribute('aria-label')).toBe('Filtrar por categoría');
+    expect(((html.querySelector('.toolbar select') as HTMLSelectElement).labels?.[0]?.textContent ?? '').trim()).toBe('Filtrar por categoría');
   });
 });
 
 describe('UAT-P3 Login: campos obligatorios explicados (UAT-01)', () => {
 
-  it('UAT-P3.7 con usuario y contrasena vacios se indica que campo falta (DEF-10)', () => {
+  it('UAT-P3.7 con usuario y contrasena vacios se indica que campo falta (DEF-10)', async () => {
     localStorage.clear();
-    TestBed.configureTestingModule({ imports: [Login], providers: [provideRouter([])] });
+    sessionStorage.clear();
+    TestBed.configureTestingModule({ imports: [Login], providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] });
     const fixture = TestBed.createComponent(Login);
     vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     renderizar(fixture);
 
     fixture.componentInstance.form.setValue({ usuario: '', password: '' });
-    fixture.componentInstance.ingresar();
+    await fixture.componentInstance.ingresar();
     renderizar(fixture);
 
     const mensajes = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.field-error'))
       .map(e => e.textContent?.trim());
     expect(mensajes).toEqual(['Ingresa tu usuario.', 'Ingresa tu contraseña.']);
-    expect(localStorage.getItem('coffeeflow_logged')).toBeNull();
+    expect(sessionStorage.getItem('coffeeflow_token')).toBeNull();
   });
 });
 

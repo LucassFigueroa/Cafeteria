@@ -9,6 +9,8 @@ import {
   RouterLinkActive
 } from '@angular/router';
 
+import { AuthService } from '../../../core/services/auth.service';
+
 @Component({
   selector: 'app-sidebar',
 
@@ -28,11 +30,12 @@ export class Sidebar {
   private readonly router =
     inject(Router);
 
+  private readonly auth =
+    inject(AuthService);
+
   cerrarSesion(): void {
 
-    localStorage.removeItem(
-      'coffeeflow_logged'
-    );
+    this.auth.cerrarSesion();
 
     this.router.navigate([
       '/login'

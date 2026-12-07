@@ -1,6 +1,7 @@
 import {
   Component,
-  inject
+  inject,
+  signal
 } from '@angular/core';
 
 import {
@@ -12,6 +13,8 @@ import {
 import {
   Router
 } from '@angular/router';
+
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -34,26 +37,32 @@ export class Login {
   private readonly router =
     inject(Router);
 
-  error = '';
+  private readonly auth =
+    inject(AuthService);
+
+  // signals: la app es zoneless y estos valores cambian después de un await (respuesta del servidor)
+  readonly error = signal('');
+
+  readonly enProceso = signal(false);
 
   form =
     this.fb.nonNullable.group({
 
       usuario: [
-        'admin',
+        '',
         Validators.required
       ],
 
       password: [
-        '1234',
+        '',
         Validators.required
       ]
 
     });
 
-  ingresar(): void {
+  async ingresar(): Promise<void> {
 
-    this.error = '';
+    this.error.set('');
 
     if (this.form.invalid) {
 
@@ -65,15 +74,17 @@ export class Login {
     const datos =
       this.form.getRawValue();
 
-    if (
-      datos.usuario === 'admin' &&
-      datos.password === '1234'
-    ) {
+    this.enProceso.set(true);
 
-      localStorage.setItem(
-        'coffeeflow_logged',
-        'true'
+    const resultado =
+      await this.auth.iniciarSesion(
+        datos.usuario.trim(),
+        datos.password
       );
+
+    this.enProceso.set(false);
+
+    if (resultado.ok) {
 
       this.router.navigate([
         '/dashboard'
@@ -82,7 +93,6 @@ export class Login {
       return;
     }
 
-    this.error =
-      'Usuario o contraseña incorrectos.';
+    this.error.set(resultado.mensaje);
   }
 }

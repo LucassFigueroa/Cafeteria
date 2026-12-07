@@ -3,6 +3,10 @@ import {
 } from '@angular/core';
 
 import {
+  provideHttpClient
+} from '@angular/common/http';
+
+import {
   provideRouter
 } from '@angular/router';
 
@@ -13,7 +17,8 @@ import {
 export const appConfig: ApplicationConfig = {
 
   providers: [
-    provideRouter(routes)
+    provideRouter(routes),
+    provideHttpClient()
   ]
 
 };

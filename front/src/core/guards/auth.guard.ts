@@ -7,20 +7,14 @@ import {
   Router
 } from '@angular/router';
 
-export const authGuard: CanActivateFn = () => {
+import { AuthService } from '../services/auth.service';
+
+/** Permite la ruta solo si el servidor confirma que el token es válido; si no, envía a /login. */
+export const authGuard: CanActivateFn = async () => {
 
   const router = inject(Router);
 
-  const logged =
-    localStorage.getItem(
-      'coffeeflow_logged'
-    );
+  const valida = await inject(AuthService).sesionValida();
 
-  if (logged === 'true') {
-    return true;
-  }
-
-  return router.createUrlTree([
-    '/login'
-  ]);
+  return valida ? true : router.createUrlTree(['/login']);
 };

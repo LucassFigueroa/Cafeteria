@@ -3,6 +3,7 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
 import { routes } from './app.routes';
+import { AuthService } from '../core/services/auth.service';
 
 /**
  * PI-01 - Integracion Router + guard + layout (RF-01, RF-04, RNF-05).
@@ -11,15 +12,23 @@ import { routes } from './app.routes';
 describe('PI-01 rutas protegidas (app.routes)', () => {
 
   let harness: RouterTestingHarness;
+  let sesionValida = false;
 
   beforeEach(async () => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    sesionValida = false;
+    // el guard consulta al servidor: se simula la respuesta de AuthService.sesionValida()
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        { provide: AuthService, useValue: { sesionValida: async () => sesionValida, cerrarSesion: () => undefined } }
+      ]
+    });
     harness = await RouterTestingHarness.create();
   });
 
   it('PI-01.1 con sesion activa /productos carga el modulo Productos', async () => {
-    localStorage.setItem('coffeeflow_logged', 'true');
+    sesionValida = true;
 
     await harness.navigateByUrl('/productos');
 
@@ -33,8 +42,6 @@ describe('PI-01 rutas protegidas (app.routes)', () => {
     expect(TestBed.inject(Router).url).toBe('/login');
   });
 
-  // DEFECTO CONOCIDO (CP-04): app.routes.ts declara "export const authGuard = () => true;"
-  // en lugar de importar el guard real. Se espera que FALLE hasta corregirlo.
   it.each(['/dashboard', '/productos', '/ventas', '/reportes'])(
     'PI-01.3 sin sesion %s redirige a /login',
     async ruta => {

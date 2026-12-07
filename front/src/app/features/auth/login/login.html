@@ -90,10 +90,10 @@
       </div>
 
 
-      @if (error) {
+      @if (error()) {
 
         <div class="login-error">
-          {{ error }}
+          {{ error() }}
         </div>
 
       }
@@ -102,24 +102,13 @@
       <button
         class="login-button"
         type="submit"
+        [disabled]="enProceso()"
       >
         Iniciar sesión
       </button>
 
     </form>
 
-
-    <div class="demo">
-
-      <span>
-        Usuario demo
-      </span>
-
-      <strong>
-        admin / 1234
-      </strong>
-
-    </div>
 
   </section>
 
