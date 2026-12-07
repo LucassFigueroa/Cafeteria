@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">90.39% </span>
+                <span class="strong">87.76% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>160/177</span>
+                <span class='fraction'>165/188</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">62.5% </span>
+                <span class="strong">61.11% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>10/16</span>
+                <span class='fraction'>11/18</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/10</span>
+                <span class='fraction'>0/12</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">94.23% </span>
+                <span class="strong">94.33% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>147/156</span>
+                <span class='fraction'>150/159</span>
             </div>
         
             
@@ -507,7 +507,15 @@
 <a name='L442'></a><a href='#L442'>442</a>
 <a name='L443'></a><a href='#L443'>443</a>
 <a name='L444'></a><a href='#L444'>444</a>
-<a name='L445'></a><a href='#L445'>445</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">18x</span>
+<a name='L445'></a><a href='#L445'>445</a>
+<a name='L446'></a><a href='#L446'>446</a>
+<a name='L447'></a><a href='#L447'>447</a>
+<a name='L448'></a><a href='#L448'>448</a>
+<a name='L449'></a><a href='#L449'>449</a>
+<a name='L450'></a><a href='#L450'>450</a>
+<a name='L451'></a><a href='#L451'>451</a>
+<a name='L452'></a><a href='#L452'>452</a>
+<a name='L453'></a><a href='#L453'>453</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -564,6 +572,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">68x</span>
@@ -752,12 +761,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
@@ -921,6 +933,10 @@
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
@@ -1008,8 +1024,9 @@
       &lt;/div&gt;
 &nbsp;
 &nbsp;
+      &lt;label class="visually-hidden" for="filtro-categoria"&gt;Filtrar por categoría&lt;/label&gt;
       &lt;select
-        aria-label="Filtrar por categoría"
+        id="filtro-categoria"
 <span class="fstat-no" title="function not covered" >        [(ngModel)]="categoriaFiltro"</span>
       &gt;
 &nbsp;
@@ -1196,12 +1213,15 @@
 &nbsp;
     &lt;div
       class="modal-overlay"
-<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >      (click)="c</span></span>errarModal()"</span>
+      role="presentation"
+<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >      (click)="c</span></span>errarModal()"<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span>
+      (keydown.escape)="cerrarModal()"
     &gt;
 &nbsp;
       &lt;section
         class="modal"
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >        (click)="$</span>event.stopPropagation()"</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >        (click)="$</span>event.stopPropagation()"<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ></span></span></span>
+        (keydown)="$event.stopPropagation()"
       &gt;
 &nbsp;
         &lt;div class="modal-header"&gt;
@@ -1367,6 +1387,10 @@
           &lt;/label&gt;
 &nbsp;
 &nbsp;
+<span class="branch-0 cbranch-no" title="branch not covered" >          @if (errorGuardar) {</span>
+<span class="cstat-no" title="statement not covered" >            &lt;small class="field-error" role="alert"&gt;<span class="cstat-no" title="statement not covered" >{</span>{ errorGuardar }}<span class="cstat-no" title="statement not covered" >&lt;</span>/small&gt;</span>
+          }
+&nbsp;
           &lt;div class="modal-actions"&gt;
 &nbsp;
             &lt;button
@@ -1402,7 +1426,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-26T04:21:42.127Z
+                at 2026-12-06T23:26:22.627Z
             </div>
         <script src="../../../../prettify.js"></script>
         <script>
