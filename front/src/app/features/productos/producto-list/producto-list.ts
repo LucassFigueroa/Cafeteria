@@ -226,7 +226,11 @@ export class ProductoList {
   }
 
 
+  errorGuardar = '';
+
   guardar(): void {
+
+    this.errorGuardar = '';
 
     if (
       this.form.invalid
@@ -260,25 +264,20 @@ export class ProductoList {
 
     };
 
-    if (
-      this.editandoId ===
-      null
-    ) {
+    const resultado =
+      this.editandoId === null
+        ? this.cafeteria.crearProducto(producto)
+        : this.cafeteria.actualizarProducto(this.editandoId, producto);
 
-      this.cafeteria
-        .crearProducto(
-          producto
-        );
+    if (!resultado.ok) {
 
-    } else {
+      this.errorGuardar =
+        resultado.mensaje;
 
-      this.cafeteria
-        .actualizarProducto(
-          this.editandoId,
-          producto
-        );
-
+      return;
     }
+
+    this.errorGuardar = '';
 
     this.cerrarModal();
   }
@@ -305,6 +304,8 @@ export class ProductoList {
 
 
   cerrarModal(): void {
+
+    this.errorGuardar = '';
 
     this.modalAbierto =
       false;

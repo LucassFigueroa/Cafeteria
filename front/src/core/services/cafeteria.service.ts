@@ -7,6 +7,11 @@ import {
   VentaRequestItem
 } from '../models/venta.model';
 
+export interface ResultadoProducto {
+  ok: boolean;
+  mensaje: string;
+}
+
 export interface ResultadoVenta {
   ok: boolean;
   mensaje: string;
@@ -215,7 +220,15 @@ export class CafeteriaService {
 
   crearProducto(
     producto: Omit<Producto, 'id'>
-  ): void {
+  ): ResultadoProducto {
+
+    // Examen DEF-15: el servicio valida aunque el formulario ya lo haga (defensa en profundidad)
+    const error =
+      this.validarProducto(producto);
+
+    if (error) {
+      return { ok: false, mensaje: error };
+    }
 
     const productos = this.productosState();
 
@@ -226,7 +239,8 @@ export class CafeteriaService {
 
     const nuevoProducto: Producto = {
       id: nuevoId,
-      ...producto
+      ...producto,
+      nombre: producto.nombre.trim()
     };
 
     this.productosState.update(
@@ -237,12 +251,21 @@ export class CafeteriaService {
     );
 
     this.guardarProductos();
+
+    return { ok: true, mensaje: 'Producto guardado correctamente.' };
   }
 
   actualizarProducto(
     id: number,
     cambios: Omit<Producto, 'id'>
-  ): void {
+  ): ResultadoProducto {
+
+    const error =
+      this.validarProducto(cambios, id);
+
+    if (error) {
+      return { ok: false, mensaje: error };
+    }
 
     this.productosState.update(
       productos =>
@@ -250,13 +273,51 @@ export class CafeteriaService {
           producto.id === id
             ? {
                 id,
-                ...cambios
+                ...cambios,
+                nombre: cambios.nombre.trim()
               }
             : producto
         )
     );
 
     this.guardarProductos();
+
+    return { ok: true, mensaje: 'Producto guardado correctamente.' };
+  }
+
+  /** Devuelve el mensaje del primer incumplimiento o null si el producto es válido. */
+  private validarProducto(
+    datos: Omit<Producto, 'id'>,
+    idExcluido?: number
+  ): string | null {
+
+    const nombre =
+      (datos.nombre ?? '').trim();
+
+    if (nombre === '') {
+      return 'El nombre es obligatorio.';
+    }
+
+    if (!Number.isInteger(datos.precio) || datos.precio < 1) {
+      return 'El precio debe ser un número entero mayor o igual a 1.';
+    }
+
+    if (!Number.isInteger(datos.stock) || datos.stock < 0) {
+      return 'El stock debe ser un número entero mayor o igual a 0.';
+    }
+
+    const repetido =
+      this.productosState().some(p =>
+        p.id !== idExcluido &&
+        p.categoria === datos.categoria &&
+        p.nombre.trim().toLowerCase() === nombre.toLowerCase()
+      );
+
+    if (repetido) {
+      return `Ya existe "${nombre}" en la categoría ${datos.categoria}.`;
+    }
+
+    return null;
   }
 
   eliminarProducto(id: number): void {
@@ -284,6 +345,15 @@ export class CafeteriaService {
       return {
         ok: false,
         mensaje: 'No existen productos en la venta.'
+      };
+    }
+
+    // Examen DEF-16: la cantidad debe ser un entero >= 1 (antes una cantidad negativa aumentaba el stock)
+    if (items.some(i => !Number.isInteger(i.cantidad) || i.cantidad < 1)) {
+
+      return {
+        ok: false,
+        mensaje: 'La cantidad debe ser un número entero mayor o igual a 1.'
       };
     }
 
@@ -411,10 +481,10 @@ export class CafeteriaService {
   ): Venta[] {
 
     const inicio =
-      desde || '0000-01-01';
+      desde === '' ? '0000-01-01' : desde;
 
     const fin =
-      hasta || '9999-12-31';
+      hasta === '' ? '9999-12-31' : hasta;
 
     return this.ventasState()
       .filter(venta => {

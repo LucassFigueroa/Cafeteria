@@ -55,8 +55,9 @@
       </div>
 
 
+      <label class="visually-hidden" for="filtro-categoria">Filtrar por categoría</label>
       <select
-        aria-label="Filtrar por categoría"
+        id="filtro-categoria"
         [(ngModel)]="categoriaFiltro"
       >
 
@@ -243,12 +244,15 @@
 
     <div
       class="modal-overlay"
+      role="presentation"
       (click)="cerrarModal()"
+      (keydown.escape)="cerrarModal()"
     >
 
       <section
         class="modal"
         (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
       >
 
         <div class="modal-header">
@@ -413,6 +417,10 @@
 
           </label>
 
+
+          @if (errorGuardar) {
+            <small class="field-error" role="alert">{{ errorGuardar }}</small>
+          }
 
           <div class="modal-actions">
 
