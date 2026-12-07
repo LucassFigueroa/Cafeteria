@@ -1,0 +1,7 @@
+ENTREGA EXAMEN - CoffeeFlow (TCY0101)
+informe/Informe_Examen_CoffeeFlow.pdf   Entregable principal (Plan de pruebas + Resultados + Plan de mejora), 22 paginas
+informe/Informe_Examen_CoffeeFlow.docx  Version editable
+evidencias/                             Salidas reales de cada herramienta (antes/despues)
+generador/                              Scripts que generan el informe (node gen_examen.js)
+Codigo nuevo: coffe/ (backend Spring Boot), front/src/core/services/auth.service.ts, pruebas en front/src/app/examen-integracion.spec.ts
+Pendiente del equipo: ver capitulo 3 (C1 a C4), anexos de la pauta (planillas) y commits.

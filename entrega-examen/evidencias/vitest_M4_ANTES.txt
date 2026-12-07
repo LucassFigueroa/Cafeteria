@@ -1,0 +1,57 @@
+Node.js version v25.9.0 detected.
+Odd numbered Node.js versions will not enter LTS status and should not be used for production. For more information, please see https://nodejs.org/en/about/previous-releases/.
+Using Vitest configuration file: C:\Users\Central Gamer\AppData\Local\Temp\claude\e46ae94ef24ddf91\9cdcdc2f-5dfe-4977-821a-76f1551b3023\scratchpad\antes_head\front\vitest-base.config.ts
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+spec-app-antes-m4.js | spec-app-antes-m4 |  15.72 kB | 
+chunk-CGZBV6BD.js    | -                 |   4.07 kB | 
+styles.css           | styles            |   1.61 kB | 
+init-testbed.js      | init-testbed      |   1.21 kB | 
+vitest-mock-patch.js | vitest-mock-patch | 974 bytes | 
+setup-test-setup.js  | setup-test-setup  | 620 bytes | 
+
+                     | Initial total     |  24.21 kB
+
+Application bundle generation complete. [2.193 seconds] - 2026-12-06T23:17:33.206Z
+
+
+ RUN  v4.1.11 C:/Users/Central Gamer/AppData/Local/Temp/claude/e46ae94ef24ddf91/9cdcdc2f-5dfe-4977-821a-76f1551b3023/scratchpad/antes_head/front
+
+ ❯  front  src/app/antes-m4.spec.ts (1 test | 1 failed) 112ms
+     × PI-02.0 el formulario inicia vacio y sin caja "Usuario demo" 111ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   front  src/app/antes-m4.spec.ts:7:3 > M4 antes de la correccion (codigo previo al examen) > PI-02.0 el formulario inicia vacio y sin caja "Usuario demo"
+AssertionError: expected { usuario: 'admin', password: '1234' } to deeply equal { usuario: '', password: '' }
+
+- Expected
++ Received
+
+  {
+-   "password": "",
+-   "usuario": "",
++   "password": "1234",
++   "usuario": "admin",
+  }
+
+ ❯ src/app/antes-m4.spec.ts:12:58
+     10|     const fixture = TestBed.createComponent(Login);
+     11|     renderizar(fixture);
+     12|     expect(fixture.componentInstance.form.getRawValue()).toEqual({ usu…
+       |                                                          ^
+     13|     expect((fixture.nativeElement as HTMLElement).textContent).not.toC…
+     14|     expect((fixture.nativeElement as HTMLElement).querySelector('.demo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  20:17:33
+   Duration  2.18s (transform 63ms, setup 406ms, import 125ms, tests 112ms, environment 1.33s)
+
+JUNIT report written to C:/Users/Central Gamer/AppData/Local/Temp/claude/e46ae94ef24ddf91/9cdcdc2f-5dfe-4977-821a-76f1551b3023/scratchpad/antes_head/front/test-results/junit.xml
+ HTML  Report is generated
+       You can run npx vite preview --outDir test-results/html to see the test results.

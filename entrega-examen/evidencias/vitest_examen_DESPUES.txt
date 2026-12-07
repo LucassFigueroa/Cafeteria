@@ -1,0 +1,30 @@
+Node.js version v25.9.0 detected.
+Odd numbered Node.js versions will not enter LTS status and should not be used for production. For more information, please see https://nodejs.org/en/about/previous-releases/.
+Using Vitest configuration file: C:\Users\Central Gamer\Documents\Cafeteria\front\vitest-base.config.ts
+❯ Building...
+✔ Building...
+Initial chunk files            | Names                       |  Raw size
+spec-app-examen-integracion.js | spec-app-examen-integracion |  20.19 kB | 
+chunk-RSTWSNOR.js              | -                           |   4.75 kB | 
+styles.css                     | styles                      |   1.80 kB | 
+init-testbed.js                | init-testbed                |   1.21 kB | 
+vitest-mock-patch.js           | vitest-mock-patch           | 974 bytes | 
+setup-test-setup.js            | setup-test-setup            | 620 bytes | 
+
+                               | Initial total               |  29.55 kB
+
+Application bundle generation complete. [2.066 seconds] - 2026-12-06T23:43:04.932Z
+
+
+ RUN  v4.1.12 C:/Users/Central Gamer/Documents/Cafeteria/front
+
+ ✓  front  src/app/examen-integracion.spec.ts (22 tests) 35ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  20:43:05
+   Duration  1.98s (transform 68ms, setup 390ms, import 38ms, tests 35ms, environment 1.28s)
+
+ HTML  Report is generated
+       You can run npx vite preview --outDir test-results/html to see the test results.
+JUNIT report written to C:/Users/Central Gamer/Documents/Cafeteria/front/test-results/junit.xml

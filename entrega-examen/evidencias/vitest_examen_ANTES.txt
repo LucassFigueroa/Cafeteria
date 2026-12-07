@@ -1,0 +1,207 @@
+Node.js version v25.9.0 detected.
+Odd numbered Node.js versions will not enter LTS status and should not be used for production. For more information, please see https://nodejs.org/en/about/previous-releases/.
+Using Vitest configuration file: C:\Users\Central Gamer\Documents\Cafeteria\front\vitest-base.config.ts
+❯ Building...
+✔ Building...
+Initial chunk files            | Names                       |  Raw size
+spec-app-examen-integracion.js | spec-app-examen-integracion |  18.64 kB | 
+chunk-RSTWSNOR.js              | -                           |   4.75 kB | 
+styles.css                     | styles                      |   1.61 kB | 
+init-testbed.js                | init-testbed                |   1.21 kB | 
+vitest-mock-patch.js           | vitest-mock-patch           | 974 bytes | 
+setup-test-setup.js            | setup-test-setup            | 620 bytes | 
+
+                               | Initial total               |  27.81 kB
+
+Application bundle generation complete. [2.142 seconds] - 2026-12-06T22:56:59.988Z
+
+
+ RUN  v4.1.11 C:/Users/Central Gamer/Documents/Cafeteria/front
+
+ ❯  front  src/app/examen-integracion.spec.ts (22 tests | 8 failed) 43ms
+       ✓ EX-01 un producto nuevo recibe id correlativo y se persiste 12ms
+       ✓ EX-02 editar un producto conserva su id y actualiza los datos 2ms
+       ✓ EX-03 eliminar un producto lo quita del catálogo persistido 1ms
+       × EX-04 el servicio rechaza un producto con precio negativo 4ms
+       × EX-05 el servicio rechaza un producto con stock negativo 1ms
+       × EX-06 el servicio rechaza un producto con nombre vacío 1ms
+       × EX-07 el servicio rechaza un nombre duplicado dentro de la misma categoría 1ms
+       ✓ EX-08 una venta sin ítems es rechazada 1ms
+       ✓ EX-09 el total de la venta es la suma de precio por cantidad 2ms
+       × EX-10 una venta con cantidad cero es rechazada 2ms
+       × EX-11 una venta con cantidad negativa es rechazada y no altera el stock 2ms
+       × EX-12 una venta con cantidad decimal es rechazada 1ms
+       ✓ EX-13 un producto recién ingresado puede venderse y su stock se descuenta 1ms
+       ✓ EX-14 no se puede vender más que el stock ingresado y nada se descuenta 1ms
+       ✓ EX-15 un producto desactivado no puede venderse 1ms
+       ✓ EX-16 un producto eliminado no puede venderse 1ms
+       ✓ EX-17 editar el precio no modifica las ventas ya registradas y sí las nuevas 1ms
+       ✓ EX-18 eliminar un producto conserva el detalle histórico de sus ventas 1ms
+       ✓ EX-19 la misma línea repetida se acumula contra el stock disponible 1ms
+       ✓ EX-20 reducir el stock desde el catálogo afecta la siguiente venta 1ms
+       ✓ EX-21 la venta queda persistida junto con el nuevo stock 1ms
+       × EX-22 una venta con un ítem inválido no descuenta stock de los ítems válidos 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:66:5 > Examen - módulo productos y módulo compra > Unitarias del módulo de ingreso de productos > EX-04 el servicio rechaza un producto con precio negativo
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ src/app/examen-integracion.spec.ts:70:36
+     68|       const antes = s.productos().length;
+     69|       try { nuevo(s, { nombre: 'Gratis', precio: -500 }); } catch { /*…
+     70|       expect(s.productos().length).toBe(antes);
+       |                                    ^
+     71|     });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:73:5 > Examen - módulo productos y módulo compra > Unitarias del módulo de ingreso de productos > EX-05 el servicio rechaza un producto con stock negativo
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ src/app/examen-integracion.spec.ts:77:36
+     75|       const antes = s.productos().length;
+     76|       try { nuevo(s, { nombre: 'Sin existencias', stock: -3 }); } catc…
+     77|       expect(s.productos().length).toBe(antes);
+       |                                    ^
+     78|     });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:80:5 > Examen - módulo productos y módulo compra > Unitarias del módulo de ingreso de productos > EX-06 el servicio rechaza un producto con nombre vacío
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ src/app/examen-integracion.spec.ts:84:36
+     82|       const antes = s.productos().length;
+     83|       try { nuevo(s, { nombre: '   ' }); } catch { /* rechazo válido *…
+     84|       expect(s.productos().length).toBe(antes);
+       |                                    ^
+     85|     });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:87:5 > Examen - módulo productos y módulo compra > Unitarias del módulo de ingreso de productos > EX-07 el servicio rechaza un nombre duplicado dentro de la misma categoría
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ src/app/examen-integracion.spec.ts:91:36
+     89|       const antes = s.productos().length;
+     90|       try { nuevo(s, { nombre: 'Latte', categoria: 'Café' }); } catch …
+     91|       expect(s.productos().length).toBe(antes);
+       |                                    ^
+     92|     });
+     93|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:112:5 > Examen - módulo productos y módulo compra > Unitarias del módulo de ingreso de compra > EX-10 una venta con cantidad cero es rechazada
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/app/examen-integracion.spec.ts:116:20
+    114|       const p = porNombre(s, 'Latte');
+    115|       const r = s.registrarVenta([{ productoId: p.id, cantidad: 0 }]);
+    116|       expect(r.ok).toBe(false);
+       |                    ^
+    117|     });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:119:5 > Examen - módulo productos y módulo compra > Unitarias del módulo de ingreso de compra > EX-11 una venta con cantidad negativa es rechazada y no altera el stock
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/app/examen-integracion.spec.ts:124:20
+    122|       const stock = p.stock;
+    123|       const r = s.registrarVenta([{ productoId: p.id, cantidad: -5 }]);
+    124|       expect(r.ok).toBe(false);
+       |                    ^
+    125|       expect(porNombre(s, 'Latte').stock).toBe(stock);
+    126|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:128:5 > Examen - módulo productos y módulo compra > Unitarias del módulo de ingreso de compra > EX-12 una venta con cantidad decimal es rechazada
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/app/examen-integracion.spec.ts:132:20
+    130|       const p = porNombre(s, 'Latte');
+    131|       const r = s.registrarVenta([{ productoId: p.id, cantidad: 1.5 }]…
+    132|       expect(r.ok).toBe(false);
+       |                    ^
+    133|     });
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL   front  src/app/examen-integracion.spec.ts:223:5 > Examen - módulo productos y módulo compra > Integración entre productos y compra > EX-22 una venta con un ítem inválido no descuenta stock de los ítems válidos
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/app/examen-integracion.spec.ts:228:20
+    226|       const lat = porNombre(s, 'Latte');
+    227|       const r = s.registrarVenta([{ productoId: cap.id, cantidad: 2 },…
+    228|       expect(r.ok).toBe(false);
+       |                    ^
+    229|       expect(porNombre(s, 'Cappuccino').stock).toBe(20);
+    230|       expect(porNombre(s, 'Latte').stock).toBe(15);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 14 passed (22)
+   Start at  19:57:00
+   Duration  2.02s (transform 55ms, setup 406ms, import 28ms, tests 43ms, environment 1.32s)
+
+ HTML  Report is generated
+       You can run npx vite preview --outDir test-results/html to see the test results.
+JUNIT report written to C:/Users/Central Gamer/Documents/Cafeteria/front/test-results/junit.xml

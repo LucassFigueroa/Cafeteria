@@ -1,0 +1,71 @@
+Node.js version v25.9.0 detected.
+Odd numbered Node.js versions will not enter LTS status and should not be used for production. For more information, please see https://nodejs.org/en/about/previous-releases/.
+Using Vitest configuration file: C:\Users\Central Gamer\Documents\Cafeteria\front\vitest-base.config.ts
+❯ Building...
+✔ Building...
+Initial chunk files                                         | Names                                                    |  Raw size
+chunk-BN2JZWPC.js                                           | -                                                        |  40.39 kB | 
+chunk-U74LIWMZ.js                                           | -                                                        |  33.74 kB | 
+chunk-J6SAIC4A.js                                           | -                                                        |  23.21 kB | 
+chunk-SR4ZMU7W.js                                           | -                                                        |  18.99 kB | 
+chunk-F2NJUAPV.js                                           | -                                                        |  14.19 kB | 
+chunk-LR2VIRHY.js                                           | -                                                        |  11.02 kB | 
+spec-app-examen-integracion.js                              | spec-app-examen-integracion                              |   9.33 kB | 
+spec-core-services-cafeteria.service.js                     | spec-core-services-cafeteria.service                     |   8.88 kB | 
+spec-app-uat-parcial3.js                                    | spec-app-uat-parcial3                                    |   8.21 kB | 
+chunk-RSTWSNOR.js                                           | -                                                        |   4.75 kB | 
+spec-app-features-auth-login-login.js                       | spec-app-features-auth-login-login                       |   4.10 kB | 
+spec-app-features-ventas-nueva-venta-nueva-venta.js         | spec-app-features-ventas-nueva-venta-nueva-venta         |   4.08 kB | 
+spec-app-features-productos-producto-list-producto-list.js  | spec-app-features-productos-producto-list-producto-list  |   3.90 kB | 
+spec-app-features-reportes-reporte-ventas-reporte-ventas.js | spec-app-features-reportes-reporte-ventas-reporte-ventas |   3.15 kB | 
+spec-core-services-auth.service.js                          | spec-core-services-auth.service                          |   2.68 kB | 
+spec-core-guards-auth.guard.js                              | spec-core-guards-auth.guard                              |   2.62 kB | 
+spec-app-app.routes.js                                      | spec-app-app.routes                                      |   2.54 kB | 
+spec-app-features-dashboard-dashboard.js                    | spec-app-features-dashboard-dashboard                    |   2.46 kB | 
+chunk-F6QV4PPP.js                                           | -                                                        |   2.36 kB | 
+styles.css                                                  | styles                                                   |   1.80 kB | 
+init-testbed.js                                             | init-testbed                                             |   1.21 kB | 
+spec-app-shared-utils-formato.js                            | spec-app-shared-utils-formato                            |   1.14 kB | 
+vitest-mock-patch.js                                        | vitest-mock-patch                                        | 974 bytes | 
+chunk-UJLACIL5.js                                           | -                                                        | 701 bytes | 
+setup-test-setup.js                                         | setup-test-setup                                         | 620 bytes | 
+chunk-35ZLXCKO.js                                           | -                                                        | 421 bytes | 
+chunk-3PITPKNM.js                                           | -                                                        | 215 bytes | 
+
+                                                            | Initial total                                            | 207.66 kB
+
+Lazy chunk files                                            | Names                                                    |  Raw size
+chunk-DHNLS37J.js                                           | main-layout                                              |  15.18 kB | 
+chunk-MFWJQ7JQ.js                                           | producto-list                                            | 280 bytes | 
+chunk-M4U243NT.js                                           | reporte-ventas                                           | 216 bytes | 
+chunk-CVIK6ZWH.js                                           | nueva-venta                                              | 210 bytes | 
+chunk-WHGRHYY2.js                                           | dashboard                                                | 208 bytes | 
+chunk-64HEBXEZ.js                                           | login                                                    | 170 bytes | 
+
+Application bundle generation complete. [2.091 seconds] - 2026-12-06T23:42:55.178Z
+
+
+ RUN  v4.1.12 C:/Users/Central Gamer/Documents/Cafeteria/front
+
+ ✓  front  src/app/shared/utils/formato.spec.ts (5 tests) 39ms
+ ✓  front  src/core/services/auth.service.spec.ts (6 tests) 57ms
+ ✓  front  src/app/examen-integracion.spec.ts (22 tests) 85ms
+ ✓  front  src/core/services/cafeteria.service.spec.ts (20 tests) 104ms
+ ✓  front  src/core/guards/auth.guard.spec.ts (5 tests) 52ms
+ ✓  front  src/app/features/dashboard/dashboard.spec.ts (4 tests) 257ms
+ ✓  front  src/app/features/reportes/reporte-ventas/reporte-ventas.spec.ts (4 tests) 233ms
+ ✓  front  src/app/features/auth/login/login.spec.ts (6 tests) 277ms
+ ✓  front  src/app/features/ventas/nueva-venta/nueva-venta.spec.ts (8 tests) 393ms
+ ✓  front  src/app/features/productos/producto-list/producto-list.spec.ts (9 tests) 418ms
+ ✓  front  src/app/app.routes.spec.ts (6 tests) 484ms
+     ✓ PI-01.1 con sesion activa /productos carga el modulo Productos  375ms
+ ✓  front  src/app/uat-parcial3.spec.ts (14 tests) 529ms
+
+ Test Files  12 passed (12)
+      Tests  109 passed (109)
+   Start at  20:42:55
+   Duration  4.12s (transform 1.12s, setup 8.14s, import 2.39s, tests 2.93s, environment 25.70s)
+
+ HTML  Report is generated
+       You can run npx vite preview --outDir test-results/html to see the test results.
+JUNIT report written to C:/Users/Central Gamer/Documents/Cafeteria/front/test-results/junit.xml

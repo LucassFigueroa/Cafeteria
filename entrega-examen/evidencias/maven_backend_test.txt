@@ -1,0 +1,151 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.cafeteria:coffe >-------------------------
+[INFO] Building coffe 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ coffe ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ coffe ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ coffe ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ coffe ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ coffe ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.cafeteria.coffe.CoffeApplicationTests
+20:09:54.653 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.cafeteria.coffe.CoffeApplicationTests]: CoffeApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:09:54.743 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.cafeteria.coffe.CoffeApplication for test class com.cafeteria.coffe.CoffeApplicationTests
+20:09:54.827 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.cafeteria.coffe.CoffeApplicationTests]: CoffeApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:09:54.829 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.cafeteria.coffe.CoffeApplication for test class com.cafeteria.coffe.CoffeApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-06T20:09:55.154-03:00  INFO 13992 --- [coffe-test] [           main] c.cafeteria.coffe.CoffeApplicationTests  : Starting CoffeApplicationTests using Java 21.0.5 with PID 13992 (started by Central Gamer in C:\Users\Central Gamer\Documents\Cafeteria\coffe)
+2026-12-06T20:09:55.155-03:00  INFO 13992 --- [coffe-test] [           main] c.cafeteria.coffe.CoffeApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T20:09:55.991-03:00  INFO 13992 --- [coffe-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T20:09:56.057-03:00  INFO 13992 --- [coffe-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 3 JPA repository interfaces.
+2026-12-06T20:09:56.844-03:00  INFO 13992 --- [coffe-test] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-06T20:09:56.952-03:00  INFO 13992 --- [coffe-test] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-06T20:09:57.549-03:00  INFO 13992 --- [coffe-test] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T20:09:57.580-03:00  INFO 13992 --- [coffe-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T20:09:57.742-03:00  INFO 13992 --- [coffe-test] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:coffeeflow-test user=SA
+2026-12-06T20:09:57.744-03:00  INFO 13992 --- [coffe-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T20:09:57.796-03:00  INFO 13992 --- [coffe-test] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:coffeeflow-test]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: COFFEEFLOW-TEST/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-06T20:09:58.821-03:00  INFO 13992 --- [coffe-test] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T20:09:58.888-03:00  INFO 13992 --- [coffe-test] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T20:09:58.965-03:00  INFO 13992 --- [coffe-test] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T20:09:59.400-03:00  INFO 13992 --- [coffe-test] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name sinUsuariosEnMemoria
+2026-12-06T20:10:00.109-03:00  INFO 13992 --- [coffe-test] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-06T20:10:00.168-03:00  INFO 13992 --- [coffe-test] [           main] c.cafeteria.coffe.CoffeApplicationTests  : Started CoffeApplicationTests in 5.278 seconds (process running for 6.419)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Central Gamer\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.632 s -- in com.cafeteria.coffe.CoffeApplicationTests
+[INFO] Running com.cafeteria.coffe.productos.ProductoServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.558 s -- in com.cafeteria.coffe.productos.ProductoServiceTest
+[INFO] Running com.cafeteria.coffe.seguridad.AutenticacionIntegracionTest
+2026-12-06T20:10:01.632-03:00  INFO 13992 --- [coffe-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.cafeteria.coffe.seguridad.AutenticacionIntegracionTest]: AutenticacionIntegracionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T20:10:01.675-03:00  INFO 13992 --- [coffe-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.cafeteria.coffe.CoffeApplication for test class com.cafeteria.coffe.seguridad.AutenticacionIntegracionTest
+2026-12-06T20:10:01.677-03:00  INFO 13992 --- [coffe-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.cafeteria.coffe.seguridad.AutenticacionIntegracionTest]: AutenticacionIntegracionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T20:10:01.680-03:00  INFO 13992 --- [coffe-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.cafeteria.coffe.CoffeApplication for test class com.cafeteria.coffe.seguridad.AutenticacionIntegracionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-06T20:10:01.743-03:00  INFO 13992 --- [coffe-test] [           main] c.c.c.s.AutenticacionIntegracionTest     : Starting AutenticacionIntegracionTest using Java 21.0.5 with PID 13992 (started by Central Gamer in C:\Users\Central Gamer\Documents\Cafeteria\coffe)
+2026-12-06T20:10:01.743-03:00  INFO 13992 --- [coffe-test] [           main] c.c.c.s.AutenticacionIntegracionTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T20:10:02.055-03:00  INFO 13992 --- [coffe-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T20:10:02.077-03:00  INFO 13992 --- [coffe-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 3 JPA repository interfaces.
+2026-12-06T20:10:02.282-03:00  INFO 13992 --- [coffe-test] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-06T20:10:02.340-03:00  INFO 13992 --- [coffe-test] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T20:10:02.342-03:00  INFO 13992 --- [coffe-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-06T20:10:02.343-03:00  INFO 13992 --- [coffe-test] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:coffeeflow-test user=SA
+2026-12-06T20:10:02.343-03:00  INFO 13992 --- [coffe-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-06T20:10:02.344-03:00  INFO 13992 --- [coffe-test] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:coffeeflow-test]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: COFFEEFLOW-TEST/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-06T20:10:02.456-03:00  INFO 13992 --- [coffe-test] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T20:10:02.468-03:00  INFO 13992 --- [coffe-test] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T20:10:02.610-03:00  INFO 13992 --- [coffe-test] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name sinUsuariosEnMemoria
+2026-12-06T20:10:02.883-03:00  INFO 13992 --- [coffe-test] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-06T20:10:02.883-03:00  INFO 13992 --- [coffe-test] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-06T20:10:02.890-03:00  INFO 13992 --- [coffe-test] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-06T20:10:02.897-03:00  INFO 13992 --- [coffe-test] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 14 ms
+2026-12-06T20:10:02.942-03:00  INFO 13992 --- [coffe-test] [           main] c.c.c.s.AutenticacionIntegracionTest     : Started AutenticacionIntegracionTest in 1.251 seconds (process running for 9.193)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.635 s -- in com.cafeteria.coffe.seguridad.AutenticacionIntegracionTest
+[INFO] Running com.cafeteria.coffe.ventas.CompraProductoIntegracionTest
+2026-12-06T20:10:04.266-03:00  INFO 13992 --- [coffe-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.cafeteria.coffe.ventas.CompraProductoIntegracionTest]: CompraProductoIntegracionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T20:10:04.285-03:00  INFO 13992 --- [coffe-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.cafeteria.coffe.CoffeApplication for test class com.cafeteria.coffe.ventas.CompraProductoIntegracionTest
+2026-12-06T20:10:04.286-03:00  INFO 13992 --- [coffe-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.cafeteria.coffe.ventas.CompraProductoIntegracionTest]: CompraProductoIntegracionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T20:10:04.288-03:00  INFO 13992 --- [coffe-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.cafeteria.coffe.CoffeApplication for test class com.cafeteria.coffe.ventas.CompraProductoIntegracionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.545 s -- in com.cafeteria.coffe.ventas.CompraProductoIntegracionTest
+[INFO] Running com.cafeteria.coffe.ventas.VentaServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in com.cafeteria.coffe.ventas.VentaServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ coffe ---
+[INFO] Building jar: C:\Users\Central Gamer\Documents\Cafeteria\coffe\target\coffe-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.1:repackage (repackage) @ coffe ---
+[INFO] Replacing main artifact C:\Users\Central Gamer\Documents\Cafeteria\coffe\target\coffe-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Central Gamer\Documents\Cafeteria\coffe\target\coffe-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.762 s
+[INFO] Finished at: 2026-12-06T20:10:06-03:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,78 @@
+﻿{
+    "total":  1,
+    "p":  1,
+    "ps":  500,
+    "paging":  {
+                   "pageIndex":  1,
+                   "pageSize":  500,
+                   "total":  1
+               },
+    "effortTotal":  15,
+    "issues":  [
+                   {
+                       "key":  "90fe7446-4974-46e0-8026-a16c0184b16d",
+                       "rule":  "java:S2143",
+                       "severity":  "INFO",
+                       "component":  "coffeeflow:coffe/src/main/java/com/cafeteria/coffe/seguridad/JwtServicio.java",
+                       "project":  "coffeeflow",
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Use the \"java.time\" API for date and time.",
+                       "effort":  "15min",
+                       "debt":  "15min",
+                       "author":  "",
+                       "tags":  [
+                                    "java8",
+                                    "pitfall"
+                                ],
+                       "creationDate":  "2026-12-06T20:24:36-0300",
+                       "updateDate":  "2026-12-06T20:24:36-0300",
+                       "type":  "CODE_SMELL",
+                       "scope":  "MAIN",
+                       "quickFixAvailable":  false,
+                       "messageFormattings":  [
+
+                                              ],
+                       "codeVariants":  [
+
+                                        ],
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "INFO"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "prioritizedRule":  false,
+                       "fromSonarQubeUpdate":  false,
+                       "internalTags":  [
+
+                                        ],
+                       "linkedTicketStatus":  "NOT_LINKED"
+                   }
+               ],
+    "components":  [
+                       {
+                           "key":  "coffeeflow",
+                           "enabled":  true,
+                           "qualifier":  "TRK",
+                           "name":  "CoffeeFlow",
+                           "longName":  "CoffeeFlow"
+                       },
+                       {
+                           "key":  "coffeeflow:coffe/src/main/java/com/cafeteria/coffe/seguridad/JwtServicio.java",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "JwtServicio.java",
+                           "longName":  "coffe/src/main/java/com/cafeteria/coffe/seguridad/JwtServicio.java",
+                           "path":  "coffe/src/main/java/com/cafeteria/coffe/seguridad/JwtServicio.java"
+                       }
+                   ],
+    "facets":  [
+
+               ]
+}
