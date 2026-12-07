@@ -7,6 +7,11 @@ env:
         - http://localhost:8080
       includePaths:
         - http://localhost:8080.*
+    - name: CoffeeFlowAPI
+      urls:
+        - http://localhost:8081
+      includePaths:
+        - http://localhost:8081.*
   parameters:
     failOnError: true
     failOnWarning: false
@@ -26,6 +31,19 @@ jobs:
       - url: http://localhost:8080/productos
       - url: http://localhost:8080/ventas
       - url: http://localhost:8080/reportes
+
+  # API REST (examen): sin credenciales validas. Los endpoints autenticados se prueban con JUnit (PI-A1 a PI-A9).
+  - type: requestor
+    requests:
+      - url: http://localhost:8081/actuator/health
+      - url: http://localhost:8081/api/productos
+      - url: http://localhost:8081/api/ventas
+      - url: http://localhost:8081/api/auth/sesion
+      - url: http://localhost:8081/api/auth/login
+        method: POST
+        headers:
+          - "Content-Type: application/json"
+        data: '{"usuario":"zap","password":"zap"}'
 
   - type: spider
     parameters:
@@ -51,6 +69,12 @@ jobs:
       context: CoffeeFlow
       maxRuleDurationInMins: 2
       maxScanDurationInMins: 15
+
+  - type: activeScan
+    parameters:
+      context: CoffeeFlowAPI
+      maxRuleDurationInMins: 1
+      maxScanDurationInMins: 6
 
   - type: report
     parameters:

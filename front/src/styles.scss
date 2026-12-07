@@ -185,3 +185,16 @@ details.help ol {
   padding-left: 20px;
   line-height: 1.6;
 }
+
+/* Texto solo para lectores de pantalla (etiqueta accesible sin duplicar el texto visible) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
