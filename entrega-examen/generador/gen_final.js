@@ -46,6 +46,7 @@ const intro = [
   h1('Introducción'),
   p('CoffeeFlow es un sistema de gestión para cafeterías que permite ingresar y mantener productos, registrar compras con descuento automático de inventario, consultar reportes y proteger el acceso mediante inicio de sesión. El caso entregado por la docente exige evaluar su calidad mediante pruebas unitarias y de integración entre el módulo de ingreso de productos y el módulo de ingreso de compra, decidir qué casos se automatizan y cuáles se ejecutan de forma manual, y proponer y aplicar un plan de mejora para los errores detectados.'),
   p('Para ello el equipo empleó Eclipse con Maven y JUnit 5 para la automatización (proyectos `coffe` y `pruebas-selenium`), Vitest para el frontend, Selenium WebDriver para la interfaz, SonarQube para el análisis estático, OWASP ZAP para el análisis dinámico de seguridad y Apache JMeter para el rendimiento. El documento se organiza en los tres informes solicitados: el Informe 1 presenta el plan de pruebas, el Informe 2 los resultados de su ejecución y el Informe 3 el plan de mejora, con cuatro correcciones y la reejecución de las pruebas que habían fallado. Luego se exponen las conclusiones, la bibliografía y los anexos.'),
+  p('El trabajo no parte de cero: el proyecto se inició el 22 de agosto de 2026 y esta evaluación integra más de tres meses de trabajo. El plan de pruebas y los requisitos nacieron en el Parcial 1 (10 de septiembre); en el Parcial 2 (22 de octubre) se automatizaron las pruebas y se aplicaron SonarQube, OWASP ZAP y JMeter; en el Parcial 3 (26 de noviembre) se ejecutó la aceptación con usuarios simulados, se corrigieron los defectos y se certificó el sistema para un piloto. La sección «Antecedentes» resume esa trayectoria y el registro de defectos de este informe es acumulado.'),
   p('Las cifras corresponden a ejecuciones realizadas el 6 de diciembre de 2026. Cuando se usa una medición anterior como línea base, se rotula con su fecha y su origen. Con esto el informe también atiende la retroalimentación del Parcial 3, que pedía repetir SonarQube, OWASP ZAP y npm audit sobre el código vigente, mitigar la exposición de credenciales en el cliente y emitir un dictamen sin ambigüedad.')
 ];
 
@@ -80,9 +81,38 @@ const segs = [
   ['Sitio publicado y API (RNF)', 'RNF-01 a RNF-14', [14]]
 ];
 
+
+// ============================================================ ANTECEDENTES (trayectoria completa del semestre)
+function antecedentes() {
+  const el = [];
+  el.push(h2('Antecedentes: del Parcial 1 al examen'));
+  el.push(p('CoffeeFlow es el sistema de contexto de la asignatura desde el inicio del semestre. Cada evaluación parcial produjo artefactos que esta evaluación reutiliza: el listado de requisitos y los casos del Parcial 1 son la base del plan, la suite y las herramientas del Parcial 2 son las que se repiten, y los defectos y el dictamen del Parcial 3 definen qué debía corregirse.'));
+  el.push(tabla(['Hito', 'Fechas', 'Trabajo realizado', 'Resultados'], [
+    ['Inicio del caso', '22-08 a 10-09-2026', 'Repositorio y aplicación CoffeeFlow (Angular 21, datos en el navegador) con cinco módulos: autenticación, dashboard, productos, nueva venta y reportes.', 'Aplicación funcional que se tomó como sistema bajo prueba.'],
+    ['Parcial 1: plan de pruebas', 'hasta el 10-09-2026', 'Listado de requisitos (24 funcionales y 14 no funcionales), contexto y funcionalidades, 20 casos de prueba, matriz de trazabilidad, plan de pruebas y cronograma (EDT y Gantt). Tres integrantes.', 'Plan de pruebas sin código ejecutable; base de la matriz y de los criterios de este informe.'],
+    ['Parcial 2: automatización y herramientas', '01 a 22-10-2026', 'Suite Selenium con JUnit en Eclipse/Maven (CP-01 a CP-21, 41 ejecuciones), 63 pruebas de Vitest, SonarQube, OWASP ZAP (18-10) y JMeter hasta 1.000 usuarios. Dupla Lucas Figueroa y Santiago Serrano.', 'Cobertura de 96,2 %; SonarQube con 12 errores y 9 code smells; ZAP con 4 alertas; primeros defectos (DEF-01 a DEF-06).'],
+    ['Parcial 3: aceptación y certificación', '18 a 26-11-2026', '21 casos de aceptación ejecutados en cuatro ciclos (ambientes Alfa y Beta, Chrome y Edge), cuestionario de usabilidad de 18 preguntas, medidas correctivas y cinco informes de resultados, ejecutivo y certificación.', '14 defectos (DEF-01 a DEF-14), 12 corregidos; Vitest en 77 pruebas; dictamen: sí a piloto supervisado, no a producción pública; DEF-05 y DEF-06 abiertos por requerir backend.'],
+    ['Evaluación final', '06-12-2026', 'Backend Spring Boot con autenticación verificable, plan de pruebas de integración entre productos y compra, repetición de todas las herramientas, cuatro mejoras y reejecución.', '25 defectos acumulados, 23 corregidos; 208 pruebas automatizadas; Quality Gate aprobado.']
+  ], [17, 14, 40, 29], { centrar: [1], size: 15 }));
+  el.push(leyenda('Tabla A. Trayectoria del proyecto durante el semestre. Fuente: entregas parciales y repositorio del proyecto.'));
+  el.push(p('La retroalimentación del Parcial 3 pidió repetir las herramientas de análisis, mitigar la exposición de credenciales, aclarar el dictamen y registrar los cambios en commits. La tabla B indica cómo se atendió cada observación.'));
+  el.push(tabla(['Observación del Parcial 3', 'Acción en este informe', 'Estado'], [
+    ['No se repitieron ZAP, SonarQube ni npm audit; no usar datos antiguos para evaluar la calidad actual.', 'Las tres herramientas y JMeter se ejecutaron el 06-12-2026 (secciones 2.4 a 2.6); las cifras antiguas aparecen solo como línea base rotulada.', 'Cumple'],
+    ['Considerar mitigaciones parciales: quitar valores iniciales del formulario y la caja «Usuario demo».', 'Mejora 4 (sección 3.2); además la causa de fondo se resolvió con autenticación en servidor (mejora 1).', 'Cumple'],
+    ['Aclarar si el dictamen es certificado o no y justificar la excepción del piloto.', 'El dictamen de las conclusiones verifica uno por uno los criterios de aceptación del plan (tabla 3).', 'Cumple'],
+    ['Cifras ambiguas en la cobertura de requisitos.', 'La cobertura se expresa con la matriz de trazabilidad (tabla 7) y el registro de casos (Anexo B), con su base de cálculo.', 'Cumple'],
+    ['Los cambios no estaban registrados en commits.', 'Todos los cambios de esta evaluación están registrados en commits identificables en la rama main del repositorio.', 'Cumple'],
+    ['Hallazgos menores postergados (DIF-01 a DIF-04).', 'DIF-01 (nombres duplicados) y DIF-03 (contraste y teclado) se resolvieron con DEF-16 y DEF-23; DIF-02 y DIF-04 siguen pendientes.', 'Parcial'],
+    ['No hubo validación en Firefox ni usuarios reales.', 'Firefox no está instalado en el equipo de pruebas y no se dispone de usuarios reales; quedan como condiciones C1 y C2.', 'Pendiente']
+  ], [34, 54, 12], { estado: [2], size: 15 }));
+  el.push(leyenda('Tabla B. Atención de la retroalimentación del Parcial 3. Fuente: elaboración propia.'));
+  return el;
+}
+
 function informe1() {
   const el = [];
   el.push(h1('Desarrollo'));
+  el.push(...antecedentes());
   el.push(h2('Informe 1. Plan de pruebas'));
 
   el.push(h3('1.1 Objetivo del plan de pruebas'));
@@ -110,16 +140,16 @@ function informe1() {
 
   el.push(h3('1.3 Criterios de aceptación o rechazo'));
   el.push(tabla(['Criterio', 'Condición medible', 'Cómo se monitorea'], [
-    ['Aceptación', '100 % de los casos críticos aprobados; 0 defectos críticos o altos abiertos; sin credenciales en el cliente; sesión verificada en el servidor; Quality Gate aprobado y cobertura mayor o igual a 80 %; 0 alertas altas de ZAP; sin vulnerabilidades críticas aplicables; con 50 usuarios, 0 % de errores y percentil 95 menor o igual a 2 s.', 'Registro de casos (Anexo B y tabla 9), informes de SonarQube, ZAP, npm audit y JMeter'],
-    ['Rechazo', 'Un caso crítico fallido, un defecto de severidad crítica o alta abierto, acceso sin sesión válida, credenciales visibles, errores superiores a 1 % o percentil 95 mayor a 2 s con la carga esperada.', 'Registro de defectos (tabla 17) y mediciones de las herramientas'],
+    ['Aceptación', '100 % de los casos críticos aprobados; 0 defectos de severidad alta abiertos; sin credenciales en el cliente; sesión verificada en el servidor; Quality Gate aprobado y cobertura mayor o igual a 80 %; 0 alertas altas de ZAP; sin vulnerabilidades críticas aplicables; con 50 usuarios, 0 % de errores y percentil 95 menor o igual a 2 s.', 'Registro de casos (Anexo B y tabla 9), informes de SonarQube, ZAP, npm audit y JMeter'],
+    ['Rechazo', 'Un caso crítico fallido, un defecto de severidad alta abierto, acceso sin sesión válida, credenciales visibles, errores superiores a 1 % o percentil 95 mayor a 2 s con la carga esperada.', 'Registro de defectos (tabla 17) y mediciones de las herramientas'],
     ['Finalización', 'Todos los casos planificados ejecutados, los fallidos reejecutados tras su corrección y los resultados registrados con evidencia.', 'Indicador de avance de ejecución (tabla 18) y carpeta de evidencias']
   ], [14, 56, 30]));
   el.push(leyenda('Tabla 3. Criterios de aceptación, rechazo y finalización. Fuente: elaboración propia.'));
-  el.push(p('La severidad se clasifica en **crítica** (compromete acceso o credenciales), **alta** (altera datos o dinero), **media** (comportamiento incorrecto con alternativa) y **baja** (estético o de formato).'));
+  el.push(p('La severidad se clasifica en **alta** (compromete acceso, credenciales, datos o dinero), **media** (comportamiento incorrecto con alternativa) y **baja** (estético o de formato).'));
 
   el.push(h3('1.4 Recursos para el desarrollo de las pruebas'));
   el.push(tabla(['Tipo', 'Recurso', 'Versión', 'Uso'], [
-    ['Humano', 'Lucas Figueroa (Estudiante 1) y Santiago Serrano (Estudiante 2)', '—', 'Diseño, ejecución, análisis, corrección y presentación'],
+    ['Humano', 'Lucas Figueroa (Estudiante 1) y Santiago Serrano (Estudiante 2); Matías González participó en el Parcial 1', '—', 'Diseño, ejecución, análisis, corrección y presentación'],
     ['Software', 'Eclipse con Maven y JUnit 5', 'Maven 3.9.16 (wrapper), JUnit 5.10', 'Proyectos `coffe` y `pruebas-selenium`; ciclo `test`'],
     ['Software', 'Selenium WebDriver y Chrome / Edge', 'Selenium 4.48', 'Pruebas de interfaz con patrón Page Object'],
     ['Software', 'Vitest y jsdom', 'Vitest 4.1', 'Pruebas unitarias y de integración del frontend'],
@@ -157,6 +187,9 @@ function informe1() {
 
   el.push(h3('1.8 Cronograma de actividades'));
   el.push(tabla(['Actividad', 'Responsable', 'Inicio', 'Fin', 'Estado'], [
+    ['Parcial 1: requisitos, casos, matriz y plan de pruebas', 'Equipo', '22-08-2026', '10-09-2026', 'Completada'],
+    ['Parcial 2: automatización, SonarQube, ZAP y JMeter', 'Equipo', '01-10-2026', '22-10-2026', 'Completada'],
+    ['Parcial 3: aceptación, UAT y certificación', 'Ambos', '18-11-2026', '26-11-2026', 'Completada'],
     ['Diseño de casos de prueba y matriz', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
     ['Ejecución de pruebas del frontend (Vitest)', 'Santiago Serrano', '06-12-2026', '06-12-2026', 'Completada'],
     ['Backend y pruebas JUnit', 'Lucas Figueroa', '06-12-2026', '06-12-2026', 'Completada'],
@@ -253,7 +286,7 @@ function informe2() {
   el.push(leyenda('Tabla 12. Registro de pruebas manuales. Fuente: elaboración propia.'));
 
   el.push(h3('2.4 Análisis estático con SonarQube'));
-  el.push(p('SonarQube 26.9 analizó el proyecto `coffeeflow` (frontend y backend) el 6 de diciembre de 2026. La primera ejecución sobre el código del examen dejó el Quality Gate fallido: 3 errores, 9 code smells, 7 incidencias nuevas y cobertura de código nuevo de 38,8 % (el backend aún no informaba cobertura). Se corrigieron las incidencias, se incorporó JaCoCo y se repitió el análisis hasta aprobarlo. La figura 3 resume las métricas finales.'));
+  el.push(p('Como línea base, el análisis del Parcial 2 (22 de octubre de 2026) midió 12 errores, 9 code smells, 45 minutos de deuda técnica y 96,2 % de cobertura sobre 3.844 líneas del frontend. SonarQube 26.9 analizó ahora el proyecto `coffeeflow` (frontend y backend) el 6 de diciembre de 2026. La primera ejecución sobre el código del examen dejó el Quality Gate fallido: 3 errores, 9 code smells, 7 incidencias nuevas y cobertura de código nuevo de 38,8 % (el backend aún no informaba cobertura). Se corrigieron las incidencias, se incorporó JaCoCo y se repitió el análisis hasta aprobarlo. La figura 3 resume las métricas finales.'));
   el.push(figura(cap('Sonar_resumen_metricas.png'), 470));
   el.push(leyenda('Figura 3. Métricas finales de SonarQube. Fuente: API de SonarQube, proyecto coffeeflow, 06-12-2026.'));
   el.push(tabla(['Variable', 'Métrica SonarQube', 'Valor (1.ª → final)', 'Interpretación'], [
@@ -308,23 +341,36 @@ function informe2() {
 
   el.push(h3('2.7 Registro y clasificación de defectos'));
   const defectos = [
-    ['D-01', 'Interfaz (CP-19.1, AUT-RS-02)', 'La sesión era una bandera falsificable en el almacenamiento local.', 'Seguridad', 'Crítica', 'Alta', 'Corregido'],
-    ['D-02', 'Interfaz (CP-19.3)', 'Credenciales admin/1234 dentro del JavaScript publicado.', 'Seguridad', 'Crítica', 'Alta', 'Corregido'],
-    ['D-03', 'Vitest (EX-10 a EX-12, EX-22)', 'La compra aceptaba cantidades cero, negativas o decimales; una negativa aumentaba el stock.', 'Funcional', 'Alta', 'Alta', 'Corregido'],
-    ['D-04', 'Vitest (EX-04 a EX-07)', 'El servicio de productos aceptaba precio o stock negativos, nombre vacío y duplicados.', 'Funcional', 'Media', 'Media', 'Corregido'],
-    ['D-05', 'Vitest (PI-02.0)', 'Formulario de ingreso con usuario y clave precargados y caja «Usuario demo».', 'Seguridad', 'Media', 'Media', 'Corregido'],
-    ['D-06', 'JUnit (PI-C3)', 'API: una cantidad 1,5 se truncaba a 1 sin aviso.', 'Funcional', 'Media', 'Media', 'Corregido'],
-    ['D-07', 'JUnit (PI-C6)', 'API: error de carga perezosa al listar ventas.', 'Funcional', 'Media', 'Media', 'Corregido'],
-    ['D-08', 'Interfaz (AUT-RU-01)', 'El mensaje de error del ingreso no se mostraba tras la respuesta del servidor (aplicación sin zone.js).', 'Funcional', 'Media', 'Media', 'Corregido'],
-    ['D-09', 'Interfaz (AUT-RU-01)', 'La API no habilitaba CORS para el origen del frontend.', 'Funcional', 'Media', 'Media', 'Corregido'],
-    ['D-10', 'OWASP ZAP', 'Sitio sin CSP, sin protección contra clickjacking y sin nosniff.', 'Seguridad', 'Media', 'Media', 'Corregido'],
-    ['D-11', 'SonarQube', '12 incidencias (3 errores, 9 code smells) y cobertura Java sin medir.', 'Calidad', 'Media', 'Media', 'Corregido'],
-    ['D-12', 'npm audit', '32 vulnerabilidades de dependencias (4 críticas).', 'Seguridad', 'Alta', 'Alta', 'Parcial (11 de desarrollo)'],
-    ['D-13', 'OWASP ZAP', 'CSP con unsafe-inline y fuentes externas sin integridad.', 'Seguridad', 'Media', 'Baja', 'Abierto (riesgo aceptado)']
+    ['DEF-01', 'Aceptación (Parcial 3)', 'Los módulos internos se abrían sin sesión: el guard real quedaba anulado en las rutas.', 'Seguridad', 'Alta', 'Alta', 'Corregido (Parcial 3)'],
+    ['DEF-02', 'Aceptación (Parcial 3)', 'Datos dañados en el almacenamiento local dejaban el Dashboard en blanco.', 'Funcional', 'Alta', 'Alta', 'Corregido (Parcial 3)'],
+    ['DEF-03', 'Vitest (PU-04.9)', 'La compra con un producto repetido descontaba menos stock del cobrado.', 'Funcional', 'Media', 'Media', 'Corregido (Parcial 3)'],
+    ['DEF-04', 'Aceptación (Parcial 3)', 'Horas en formato de 12 h («11:20 a. m.») en lugar de HH:mm.', 'Funcional', 'Baja', 'Baja', 'Corregido (Parcial 3)'],
+    ['DEF-05', 'Interfaz (CP-19.1, AUT-RS-02)', 'La sesión era una bandera falsificable en el almacenamiento local.', 'Seguridad', 'Alta', 'Alta', 'Corregido (examen)'],
+    ['DEF-06', 'Interfaz (CP-19.3, AUT-RS-02)', 'Credenciales admin/1234 dentro del JavaScript publicado.', 'Seguridad', 'Alta', 'Alta', 'Corregido (examen)'],
+    ['DEF-07', 'Aceptación (Parcial 3)', 'El Dashboard no listaba cuáles productos tenían stock bajo.', 'Funcional', 'Media', 'Media', 'Corregido (Parcial 3)'],
+    ['DEF-08', 'UAT (AUT-UX-01)', 'El formulario aceptaba un nombre de producto solo con espacios.', 'Funcional', 'Media', 'Media', 'Corregido (Parcial 3)'],
+    ['DEF-09', 'UAT (AUT-UX-01)', 'El formulario aceptaba precios y stock con decimales.', 'Funcional', 'Media', 'Media', 'Corregido (Parcial 3)'],
+    ['DEF-10', 'UAT (AUT-UX-01)', 'Los formularios no explicaban qué campo faltaba al guardar.', 'Usabilidad', 'Media', 'Media', 'Corregido (Parcial 3)'],
+    ['DEF-11', 'UAT (AUT-UX-02)', '38 controles sin nombre accesible (botones de ícono y campos).', 'Usabilidad', 'Baja', 'Baja', 'Corregido (Parcial 3)'],
+    ['DEF-12', 'UAT (AUT-UX-04)', 'No existía ayuda para quien usa el sistema por primera vez.', 'Usabilidad', 'Baja', 'Baja', 'Corregido (Parcial 3)'],
+    ['DEF-13', 'UAT (AUT-UX-03)', 'Con «Desde» posterior a «Hasta» el reporte decía «No existen ventas».', 'Usabilidad', 'Baja', 'Baja', 'Corregido (Parcial 3)'],
+    ['DEF-14', 'UAT (AUT-UX-05)', 'La fecha de la barra superior mostraba «De» con mayúscula.', 'Usabilidad', 'Baja', 'Baja', 'Corregido (Parcial 3)'],
+    ['DEF-15', 'Vitest (EX-10 a EX-12, EX-22)', 'La compra aceptaba cantidades cero, negativas o decimales; una negativa aumentaba el stock.', 'Funcional', 'Alta', 'Alta', 'Corregido (examen)'],
+    ['DEF-16', 'Vitest (EX-04 a EX-07)', 'El servicio de productos aceptaba precio o stock negativos, nombre vacío y duplicados (cierra DIF-01).', 'Funcional', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-17', 'Vitest (PI-02.0)', 'Formulario de ingreso con usuario y clave precargados y caja «Usuario demo».', 'Seguridad', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-18', 'JUnit (PI-C3)', 'API: una cantidad 1,5 se truncaba a 1 sin aviso.', 'Funcional', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-19', 'JUnit (PI-C6)', 'API: error de carga perezosa al listar ventas.', 'Funcional', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-20', 'Aceptación (AUT-RU-01)', 'El mensaje de error del ingreso no se mostraba tras la respuesta del servidor (aplicación sin zone.js).', 'Funcional', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-21', 'Aceptación (AUT-RU-01)', 'La API no habilitaba CORS para el origen del frontend.', 'Funcional', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-22', 'OWASP ZAP', 'Sitio sin CSP, sin protección contra clickjacking y sin nosniff.', 'Seguridad', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-23', 'SonarQube', '12 incidencias (3 errores, 9 code smells) y cobertura Java sin medir (cierra DIF-03).', 'Calidad', 'Media', 'Media', 'Corregido (examen)'],
+    ['DEF-24', 'npm audit', '32 vulnerabilidades de dependencias (4 críticas).', 'Seguridad', 'Alta', 'Alta', 'Parcial (11 de desarrollo)'],
+    ['DEF-25', 'OWASP ZAP', 'CSP con unsafe-inline y fuentes externas sin integridad.', 'Seguridad', 'Media', 'Baja', 'Abierto (riesgo aceptado)']
   ];
-  el.push(tabla(['ID', 'Origen', 'Descripción', 'Tipo', 'Severidad', 'Prioridad', 'Estado'], defectos, [6, 17, 36, 10, 10, 9, 12], { centrar: [0, 4, 5], estado: [6], size: 14 }));
-  el.push(leyenda('Tabla 17. Registro y clasificación de defectos. Fuente: elaboración propia.'));
-  el.push(p('**Resumen.** Se registraron 13 defectos. Por origen: interfaz 4, Vitest 3, JUnit 2, OWASP ZAP 2, SonarQube 1 y npm audit 1. Por tipo: seguridad 6, funcional 6 y calidad 1. Por severidad: crítica 2, alta 2 y media 9. Están corregidos 11, uno parcialmente (dependencias de desarrollo) y uno abierto como riesgo aceptado.'));
+  el.push(p('El registro es **acumulado del semestre**: DEF-01 a DEF-14 provienen de los Parcial 2 y 3, y DEF-15 a DEF-25 son los hallazgos de esta evaluación; DEF-05 y DEF-06, que se dejaron abiertos en el Parcial 3 por requerir un backend, se cierran ahora. Los hallazgos diferidos del Parcial 3 DIF-01 (nombres duplicados) y DIF-03 (contraste y teclado) también quedaron resueltos; permanecen DIF-02 (aviso al restaurar datos dañados) y DIF-04 (Firefox).'));
+  el.push(tabla(['ID', 'Origen', 'Descripción', 'Tipo', 'Severidad', 'Prioridad', 'Estado'], defectos, [7, 17, 35, 10, 9, 9, 13], { centrar: [0, 4, 5], estado: [6], size: 14 }));
+  el.push(leyenda('Tabla 17. Registro y clasificación acumulada de defectos (agosto a diciembre de 2026). Fuente: planillas de defectos de los Parcial 2 y 3 y elaboración propia.'));
+  el.push(p('**Resumen.** Se registraron 25 defectos en el semestre. Por origen: interfaz y aceptación 15, Vitest 4, JUnit 2, OWASP ZAP 2, SonarQube 1 y npm audit 1. Por tipo: funcional 12, seguridad 7, usabilidad 5 y calidad 1. Por severidad: alta 6, media 14 y baja 5. Están corregidos 23, uno parcialmente (dependencias de desarrollo) y uno abierto como riesgo aceptado.'));
 
   el.push(h3('2.8 Indicadores y métricas del proceso de pruebas'));
   el.push(tabla(['Dimensión', 'Indicador', 'Fórmula', 'Meta', 'Real', 'Decisión'], [
@@ -332,7 +378,7 @@ function informe2() {
     ['Rendimiento del equipo', 'Cumplimiento del cronograma', 'Actividades a tiempo ÷ planificadas × 100', '100 %', '100 % (9/9 ejecutadas en la fecha)', 'Cumplido; queda la presentación'],
     ['Calidad del proceso', 'Tasa de aprobación inicial', 'Casos aprobados ÷ ejecutados × 100', '≥ 95 %', `${pct(aprobInicial, ejecInicial)} (${aprobInicial}/${ejecInicial})`, 'Bajo la meta: se activa el plan de mejora'],
     ['Calidad del proceso', 'Tasa de aprobación final', 'Casos aprobados ÷ ejecutados × 100', '≥ 95 %', `${pct(planificados - 1, planificados)} (${planificados - 1}/${planificados}; 1 condicionado)`, 'Cumple; el condicionado depende de Firefox'],
-    ['Calidad del proceso', 'Corrección de defectos', 'Defectos corregidos ÷ detectados × 100', '100 %', '84,6 % (11/13)', 'Pendientes: dependencias de desarrollo y CSP'],
+    ['Calidad del proceso', 'Corrección de defectos (acumulado)', 'Defectos corregidos ÷ detectados × 100', '100 %', '92,0 % (23/25)', 'Pendientes: DEF-24 (dependencias de desarrollo) y DEF-25 (CSP)'],
     ['Entregables', 'Entregables completados', 'Completados ÷ comprometidos × 100', '100 %', '100 % (3/3 informes)', 'Informes entregados; la aceptación la determina la docente']
   ], [14, 16, 24, 8, 18, 20], { centrar: [3], size: 14 }));
   el.push(leyenda('Tabla 18. Indicadores del proceso de pruebas. Fuente: elaboración propia.'));
@@ -346,24 +392,24 @@ function informe3() {
   el.push(h2('Informe 3. Plan de mejora'));
   el.push(h3('3.1 Propuestas de mejora para las pruebas fallidas'));
   el.push(tabla(['Prueba fallida', 'Defecto', 'Causa probable', 'Propuesta de mejora para el equipo de desarrollo', 'Severidad'], [
-    ['CP-19.1, AUT-RS-02', 'D-01', 'La sesión se decidía en el cliente con una bandera editable.', 'Autenticar en el servidor y emitir un token firmado; el guard consulta al servidor y falla cerrado.', 'Crítica'],
-    ['CP-19.3, AUT-RS-02', 'D-02', 'La comparación de usuario y clave estaba en el código del cliente.', 'Mover la verificación al backend con contraseña con hash BCrypt.', 'Crítica'],
-    ['EX-10, EX-11, EX-12, EX-22', 'D-03', 'La compra solo validaba stock, no el valor de la cantidad.', 'Validar en el servicio que la cantidad sea entera ≥ 1 y rechazar la venta completa.', 'Alta'],
-    ['EX-04, EX-05, EX-06, EX-07', 'D-04', 'Las reglas del producto vivían solo en el formulario.', 'Validar nombre, precio, stock y duplicados también en el servicio.', 'Media'],
-    ['PI-02.0', 'D-05', 'Valores por defecto del formulario y caja de demostración.', 'Eliminar los valores precargados y la caja «Usuario demo».', 'Media'],
-    ['PI-C3, PI-C6', 'D-06, D-07', 'Deserialización que trunca decimales y carga perezosa fuera de la transacción.', 'Lectura estricta de enteros y carga explícita de los ítems.', 'Media'],
-    ['AUT-RU-01 (integración)', 'D-08, D-09', 'Estado del login sin signals en una aplicación sin zone.js; CORS sin configurar.', 'Usar signals y definir CORS para el origen del frontend.', 'Media'],
-    ['ZAP, Sonar, npm audit', 'D-10 a D-13', 'Configuración de hosting y dependencias sin revisar.', 'Encabezados de seguridad, corrección de incidencias y actualización de dependencias; alojar fuentes en el sitio.', 'Media / Alta']
+    ['CP-19.1, AUT-RS-02', 'DEF-05', 'La sesión se decidía en el cliente con una bandera editable.', 'Autenticar en el servidor y emitir un token firmado; el guard consulta al servidor y falla cerrado.', 'Alta'],
+    ['CP-19.3, AUT-RS-02', 'DEF-06', 'La comparación de usuario y clave estaba en el código del cliente.', 'Mover la verificación al backend con contraseña con hash BCrypt.', 'Alta'],
+    ['EX-10, EX-11, EX-12, EX-22', 'DEF-15', 'La compra solo validaba stock, no el valor de la cantidad.', 'Validar en el servicio que la cantidad sea entera ≥ 1 y rechazar la venta completa.', 'Alta'],
+    ['EX-04, EX-05, EX-06, EX-07', 'DEF-16', 'Las reglas del producto vivían solo en el formulario.', 'Validar nombre, precio, stock y duplicados también en el servicio.', 'Media'],
+    ['PI-02.0', 'DEF-17', 'Valores por defecto del formulario y caja de demostración.', 'Eliminar los valores precargados y la caja «Usuario demo».', 'Media'],
+    ['PI-C3, PI-C6', 'DEF-18, DEF-19', 'Deserialización que trunca decimales y carga perezosa fuera de la transacción.', 'Lectura estricta de enteros y carga explícita de los ítems.', 'Media'],
+    ['AUT-RU-01 (integración)', 'DEF-20, DEF-21', 'Estado del login sin signals en una aplicación sin zone.js; CORS sin configurar.', 'Usar signals y definir CORS para el origen del frontend.', 'Media'],
+    ['ZAP, Sonar, npm audit', 'DEF-22 a DEF-25', 'Configuración de hosting y dependencias sin revisar.', 'Encabezados de seguridad, corrección de incidencias y actualización de dependencias; alojar fuentes en el sitio.', 'Media / Alta']
   ], [17, 9, 27, 37, 10], { centrar: [1, 4], size: 14 }));
   el.push(leyenda('Tabla 19. Propuestas de mejora. Fuente: elaboración propia.'));
 
   el.push(h3('3.2 Cuatro mejoras priorizadas y corrección del sistema'));
-  el.push(p('Se eligieron las cuatro propuestas de mayor severidad e impacto sobre acceso e integridad del inventario, que además pueden verificarse con pruebas repetibles. Además se aplicaron correcciones complementarias (D-06 a D-11), que figuran en el registro de defectos.'));
+  el.push(p('Se eligieron las cuatro propuestas de mayor severidad e impacto sobre acceso e integridad del inventario, que además pueden verificarse con pruebas repetibles. Además se aplicaron correcciones complementarias (DEF-18 a DEF-23), que figuran en el registro de defectos.'));
   el.push(tabla(['N.º', 'Mejora', 'Defecto', 'Criterio de priorización', 'Cambio realizado (archivo / método)'], [
-    ['1', 'Autenticación verificada en el servidor (JWT firmado y BCrypt)', 'D-01, D-02', 'Severidad crítica: acceso sin sesión válida y credenciales visibles.', '`AuthController.login()`, `JwtServicio`, `JwtFiltro`, `SeguridadConfig` (coffe); `auth.service.ts`, `auth.guard.ts`, `login.ts` (front)'],
-    ['2', 'Validación de cantidades en la compra', 'D-03', 'Severidad alta: altera inventario y caja.', '`registrarVenta()` en `cafeteria.service.ts`; `VentaService.registrar()` y `VentaController.entero()`'],
-    ['3', 'Validación de datos del producto en el servicio', 'D-04', 'Las reglas no pueden depender solo del formulario.', '`validarProducto()` y `crearProducto()/actualizarProducto()` en `cafeteria.service.ts`; `ProductoService.validar()`; `producto-list.ts` (`guardar()`)'],
-    ['4', 'Formulario de ingreso sin credenciales visibles', 'D-05', 'Mitigación sugerida en la retroalimentación del Parcial 3.', '`login.ts` (valores iniciales), `login.html` (caja demo) y `login.scss`']
+    ['1', 'Autenticación verificada en el servidor (JWT firmado y BCrypt)', 'DEF-05, DEF-06', 'Severidad alta: acceso sin sesión válida y credenciales visibles.', '`AuthController.login()`, `JwtServicio`, `JwtFiltro`, `SeguridadConfig` (coffe); `auth.service.ts`, `auth.guard.ts`, `login.ts` (front)'],
+    ['2', 'Validación de cantidades en la compra', 'DEF-15', 'Severidad alta: altera inventario y caja.', '`registrarVenta()` en `cafeteria.service.ts`; `VentaService.registrar()` y `VentaController.entero()`'],
+    ['3', 'Validación de datos del producto en el servicio', 'DEF-16', 'Las reglas no pueden depender solo del formulario.', '`validarProducto()` y `crearProducto()/actualizarProducto()` en `cafeteria.service.ts`; `ProductoService.validar()`; `producto-list.ts` (`guardar()`)'],
+    ['4', 'Formulario de ingreso sin credenciales visibles', 'DEF-17', 'Mitigación sugerida en la retroalimentación del Parcial 3.', '`login.ts` (valores iniciales), `login.html` (caja demo) y `login.scss`']
   ], [5, 22, 9, 24, 40], { centrar: [0, 2], size: 14 }));
   el.push(leyenda('Tabla 20. Cuatro mejoras priorizadas. Fuente: elaboración propia.'));
 
@@ -390,8 +436,9 @@ function cierre() {
   el.push(h1('Conclusiones'));
   el.push(p(`El plan permitió verificar con evidencia repetible el comportamiento conjunto del ingreso de productos y del ingreso de compra. De los ${N.registro} casos del registro, 10 fallaron en la ejecución inicial (8 en el frontend y 2 en el backend) y, con los 3 casos de seguridad de interfaz y de aceptación que también fallaban, los 13 resultaron «Prueba válida» tras las cuatro mejoras principales y las correcciones complementarias. La falla más relevante para el negocio fue que las reglas vivían solo en los formularios: la compra aceptaba cantidades negativas que aumentaban el stock. Trasladarlas a la capa de servicio, en el frontend y en el backend, es la mejora de mayor valor para la integridad del inventario y de la caja.`));
   el.push(p('La autenticación vulnerable, abierta desde el Parcial 2, se cerró construyendo un backend con contraseñas con hash BCrypt y sesión con token firmado: la bandera falsificable y las credenciales visibles desaparecieron del código publicado. Las herramientas confirmaron el resultado: SonarQube terminó con el Quality Gate aprobado, 0 errores, 0 code smells, 0 vulnerabilidades, deuda nula y 93,0 % de cobertura; OWASP ZAP dejó de reportar las tres alertas originales; las vulnerabilidades de dependencias bajaron de 32 a 11, ninguna crítica ni presente en el sitio publicado; y JMeter no registró errores, con un percentil 95 de 5 ms en el sitio con 50 usuarios y de 67 ms en la API con 200 usuarios. Las limitaciones son que todas las pruebas las ejecutó el propio equipo, que Firefox no se validó y que persisten dos alertas medias de ZAP.'));
+  el.push(p('**Balance del semestre.** Entre el 22 de agosto y el 7 de diciembre de 2026 el proyecto pasó de un plan de pruebas sin código ejecutable a 208 pruebas automatizadas (109 de Vitest, 35 de JUnit, 43 de Selenium y 21 de aceptación) frente a las 104 del Parcial 2, a 25 defectos registrados de los cuales 23 están corregidos, y a un sistema con backend, autenticación verificable y Quality Gate aprobado. Los hallazgos de cada entrega alimentaron la siguiente: el Parcial 2 reveló los defectos de sesión que el Parcial 3 dejó abiertos a propósito y que esta evaluación cerró con el backend.'));
   el.push(h2('Dictamen del equipo'));
-  el.push(p('El equipo emite el siguiente dictamen: **CoffeeFlow se certifica con condiciones para un piloto supervisado y no se certifica para producción pública.** Los criterios de aceptación del plan (tabla 3) se cumplen: no hay casos críticos fallidos ni defectos críticos o altos abiertos, la sesión se verifica en el servidor, no hay credenciales en el cliente, ZAP no reporta alertas altas, el rendimiento cumple los umbrales y el Quality Gate está aprobado. La excepción que el Parcial 3 hizo respecto del plan ya no es necesaria para esos criterios; subsisten las siguientes condiciones para la salida pública.'));
+  el.push(p('El equipo emite el siguiente dictamen: **CoffeeFlow se certifica con condiciones para un piloto supervisado y no se certifica para producción pública.** Los criterios de aceptación del plan (tabla 3) se cumplen: no hay casos críticos fallidos ni defectos de severidad alta abiertos, la sesión se verifica en el servidor, no hay credenciales en el cliente, ZAP no reporta alertas altas, el rendimiento cumple los umbrales y el Quality Gate está aprobado. La excepción que el Parcial 3 hizo respecto del plan ya no es necesaria para esos criterios; subsisten las siguientes condiciones para la salida pública.'));
   el.push(tabla(['Condición', 'Motivo', 'Responsable'], [
     ['C1. Validar en Firefox y en un dispositivo móvil real.', 'RNF-03 no pudo verificarse: Firefox no está instalado en el equipo de pruebas.', 'Equipo de pruebas'],
     ['C2. Realizar una prueba Beta con usuarios reales de una cafetería.', 'Falta evidencia de uso por personas sin capacitación.', 'Equipo de pruebas y cliente'],
@@ -440,10 +487,10 @@ function cierre() {
 
   el.push(h2('Anexo C. Planilla del plan de mejora'));
   el.push(tabla(['Mejora', 'Defecto', 'Pruebas fallidas', 'Corrección', 'Resultado'], [
-    ['1. Autenticación en servidor', 'D-01, D-02', 'CP-19.1, CP-19.3, AUT-RS-02', 'Backend con JWT y BCrypt; guard que consulta al servidor', 'Prueba válida'],
-    ['2. Cantidades en la compra', 'D-03', 'EX-10, EX-11, EX-12, EX-22', 'Cantidad entera ≥ 1 en front y API', 'Prueba válida'],
-    ['3. Datos del producto', 'D-04', 'EX-04, EX-05, EX-06, EX-07', 'Validación en el servicio y en la API', 'Prueba válida'],
-    ['4. Formulario sin credenciales', 'D-05', 'PI-02.0', 'Valores iniciales vacíos y sin caja demo', 'Prueba válida']
+    ['1. Autenticación en servidor', 'DEF-05, DEF-06', 'CP-19.1, CP-19.3, AUT-RS-02', 'Backend con JWT y BCrypt; guard que consulta al servidor', 'Prueba válida'],
+    ['2. Cantidades en la compra', 'DEF-15', 'EX-10, EX-11, EX-12, EX-22', 'Cantidad entera ≥ 1 en front y API', 'Prueba válida'],
+    ['3. Datos del producto', 'DEF-16', 'EX-04, EX-05, EX-06, EX-07', 'Validación en el servicio y en la API', 'Prueba válida'],
+    ['4. Formulario sin credenciales', 'DEF-17', 'PI-02.0', 'Valores iniciales vacíos y sin caja demo', 'Prueba válida']
   ], [24, 10, 24, 30, 12], { estado: [4] }));
   el.push(leyenda('Tabla C1. Planilla del plan de mejora. Fuente: elaboración propia.'));
 
