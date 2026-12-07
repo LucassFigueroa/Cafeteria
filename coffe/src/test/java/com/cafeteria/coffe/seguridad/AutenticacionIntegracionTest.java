@@ -132,6 +132,13 @@ class AutenticacionIntegracionTest {
                 .andExpect(status().isOk())
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
                         .string("Access-Control-Allow-Origin", "http://localhost:4200"));
+        for (String origen : new String[] { "http://127.0.0.1:4200", "http://192.168.1.86:4200" }) {
+            mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options("/api/auth/login")
+                    .header("Origin", origen).header("Access-Control-Request-Method", "POST"))
+                    .andExpect(status().isOk())
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                            .string("Access-Control-Allow-Origin", origen));
+        }
         mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options("/api/auth/login")
                 .header("Origin", "http://sitio-malicioso.example").header("Access-Control-Request-Method", "POST"))
                 .andExpect(status().isForbidden());

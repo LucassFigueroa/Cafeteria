@@ -59,9 +59,9 @@ public class SeguridadConfig {
 
     @Bean
     CorsConfigurationSource corsConfigurationSource(
-            @Value("${coffeeflow.cors.origenes:http://localhost:4200,http://localhost:8080}") List<String> origenes) {
+            @Value("${coffeeflow.cors.origenes:http://localhost:*,http://127.0.0.1:*,http://192.168.*.*:*,http://10.*.*.*:*,http://172.*.*.*:*}") List<String> origenes) {
         CorsConfiguration c = new CorsConfiguration();
-        c.setAllowedOrigins(origenes);
+        c.setAllowedOriginPatterns(origenes); // patrones: localhost y redes privadas; cualquier otro origen se rechaza
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         c.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         UrlBasedCorsConfigurationSource fuente = new UrlBasedCorsConfigurationSource();
