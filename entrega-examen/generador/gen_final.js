@@ -170,10 +170,10 @@ function informe1() {
 
   el.push(h3('1.6 Planificación y organización'));
   el.push(tabla(['Rol', 'Integrante', 'Responsabilidades'], [
-    ['Diseño de casos y trazabilidad', 'Lucas Figueroa y Santiago Serrano', 'Inventario de escenarios, matriz de trazabilidad y criterios de aceptación'],
-    ['Automatización', 'Santiago Serrano', 'Pruebas de Vitest, Selenium y ciclo de aceptación; ejecución y registro de resultados'],
+    ['Diseño de casos y trazabilidad', 'Ambos', 'Inventario de escenarios, matriz de trazabilidad y criterios de aceptación'],
+    ['Automatización', 'Ambos', 'Pruebas de Vitest, Selenium y ciclo de aceptación; ejecución y registro de resultados'],
     ['Backend y análisis estático / dinámico', 'Lucas Figueroa', 'API Spring Boot y sus pruebas JUnit; SonarQube, OWASP ZAP, npm audit y JMeter'],
-    ['Corrección y reejecución', 'Lucas Figueroa y Santiago Serrano', 'Implementación de las cuatro mejoras y reejecución de las pruebas fallidas']
+    ['Corrección y reejecución', 'Lucas Figueroa (corrección) y ambos (reejecución)', 'Implementación de las cuatro mejoras y reejecución de las pruebas fallidas']
   ], [26, 24, 50]));
   el.push(leyenda('Tabla 6. Roles y responsabilidades. Fuente: elaboración propia.'));
   el.push(p('El avance se controla con el registro de casos (Anexo B), la ejecución completa de la suite tras cada cambio y los indicadores de la sección 2.8. Cada falla se registra con su evidencia antes de iniciar la corrección.'));
@@ -191,13 +191,13 @@ function informe1() {
     ['Parcial 2: automatización, SonarQube, ZAP y JMeter', 'Equipo', '01-10-2026', '22-10-2026', 'Completada'],
     ['Parcial 3: aceptación, UAT y certificación', 'Ambos', '18-11-2026', '26-11-2026', 'Completada'],
     ['Diseño de casos de prueba y matriz', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
-    ['Ejecución de pruebas del frontend (Vitest)', 'Santiago Serrano', '06-12-2026', '06-12-2026', 'Completada'],
+    ['Ejecución de pruebas del frontend (Vitest)', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
     ['Backend y pruebas JUnit', 'Lucas Figueroa', '06-12-2026', '06-12-2026', 'Completada'],
-    ['Ejecución de Selenium (Eclipse/Maven) y ciclo de aceptación', 'Santiago Serrano', '06-12-2026', '06-12-2026', 'Completada'],
+    ['Ejecución de Selenium (Eclipse/Maven) y ciclo de aceptación', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
     ['Análisis estático, seguridad y rendimiento', 'Lucas Figueroa', '06-12-2026', '06-12-2026', 'Completada'],
     ['Pruebas manuales exploratorias', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
-    ['Corrección de defectos (cuatro mejoras)', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
-    ['Reejecución de pruebas fallidas', 'Santiago Serrano', '06-12-2026', '06-12-2026', 'Completada'],
+    ['Corrección de defectos (cuatro mejoras)', 'Lucas Figueroa', '06-12-2026', '06-12-2026', 'Completada'],
+    ['Reejecución de pruebas fallidas', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
     ['Informe final', 'Ambos', '06-12-2026', '06-12-2026', 'Completada'],
     ['Presentación individual', 'Ambos', '07-12-2026', '07-12-2026', 'Pendiente']
   ], [42, 20, 13, 13, 12], { centrar: [2, 3, 4], estado: [4] }));
@@ -214,14 +214,14 @@ function informe2() {
   el.push(h3('2.1 Ejecución según el cronograma'));
   el.push(p('Todas las actividades se ejecutaron en la fecha planificada (06-12-2026), sin desviaciones. Las ejecuciones iniciales corresponden al código previo al examen (frontend, interfaz y aceptación) o a la primera ejecución del backend; las finales, a las pruebas realizadas después de aplicar las cuatro mejoras. Cada caso se registra en la planilla del Anexo B.'));
   el.push(tabla(['ID (grupo)', 'Fecha', 'Ejecutor', 'Resultado obtenido (inicial → final)', 'Estado', 'Evidencia'], [
-    ['EX-01 a EX-22 (Vitest)', '06-12-2026', 'S. Serrano', '14 de 22 aprobados → 22 de 22', 'Prueba válida', 'vitest_examen_ANTES / DESPUES.txt'],
-    ['Regresión del frontend (109 casos)', '06-12-2026', 'S. Serrano', '91 de 99 → 109 de 109 aprobados', 'Aprobado', 'vitest_completo_DESPUES.txt'],
-    ['PU-P, PU-V, PI-C, PI-A, PU-S (JUnit)', '06-12-2026', 'L. Figueroa', '28 de 30 → 35 de 35 aprobados', 'Prueba válida', 'maven_backend_test.txt'],
-    ['CP-01 a CP-21 (Selenium, Maven)', '06-12-2026', 'S. Serrano', '39 de 41 → 43 de 43 aprobados', 'Prueba válida', 'surefire/*.txt'],
-    ['AUT-RU / RS / PN / UX (21)', '06-12-2026', 'S. Serrano', '19 aceptados, 1 rechazado, 1 condicionado → 20 aceptados, 1 condicionado', 'Condicionado', 'aut_ciclo5/resultados.json'],
+    ['EX-01 a EX-22 (Vitest)', '06-12-2026', 'Ambos', '14 de 22 aprobados → 22 de 22', 'Prueba válida', 'vitest_examen_ANTES / DESPUES.txt'],
+    ['Regresión del frontend (109 casos)', '06-12-2026', 'Ambos', '91 de 99 → 109 de 109 aprobados', 'Aprobado', 'vitest_completo_DESPUES.txt'],
+    ['PU-P, PU-V, PI-C, PI-A, PU-S (JUnit)', '06-12-2026', 'Lucas Figueroa', '28 de 30 → 35 de 35 aprobados', 'Prueba válida', 'maven_backend_test.txt'],
+    ['CP-01 a CP-21 (Selenium, Maven)', '06-12-2026', 'Ambos', '39 de 41 → 43 de 43 aprobados', 'Prueba válida', 'surefire/*.txt'],
+    ['AUT-RU / RS / PN / UX (21)', '06-12-2026', 'Ambos', '19 aceptados, 1 rechazado, 1 condicionado → 20 aceptados, 1 condicionado', 'Condicionado', 'aut_ciclo5/resultados.json'],
     ['MAN-01 a MAN-04', '06-12-2026', 'Ambos', '4 de 4 aprobados', 'Aprobado', 'Tabla 12'],
-    ['SonarQube', '06-12-2026', 'L. Figueroa', 'Quality Gate fallido → aprobado', 'Prueba válida', 'sonar_1ra_ejecucion / sonar_DESPUES'],
-    ['ZAP, npm audit, JMeter', '06-12-2026', 'L. Figueroa', 'Ver secciones 2.5 y 2.6', 'Aprobado', 'ZAP_*.json, npm_audit_*.json, jmeter/']
+    ['SonarQube', '06-12-2026', 'Lucas Figueroa', 'Quality Gate fallido → aprobado', 'Prueba válida', 'sonar_1ra_ejecucion / sonar_DESPUES'],
+    ['ZAP, npm audit, JMeter', '06-12-2026', 'Lucas Figueroa', 'Ver secciones 2.5 y 2.6', 'Aprobado', 'ZAP_*.json, npm_audit_*.json, jmeter/']
   ], [24, 11, 11, 28, 12, 14], { centrar: [1, 4], estado: [4], size: 15 }));
   el.push(leyenda('Tabla 9. Ejecución de las pruebas según el cronograma. Fuente: elaboración propia.'));
   el.push(p('El caso AUT-PN-05 quedó condicionado únicamente porque la compatibilidad con Firefox (RNF-03) no pudo verificarse: Firefox no está instalado en el equipo de pruebas.'));

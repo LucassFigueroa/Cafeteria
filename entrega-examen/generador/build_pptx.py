@@ -16,7 +16,7 @@ TEXTOS = {
      13: 'Un caso crítico fallido o credenciales visibles', 14: 'No se activó',
      16: 'Casos ejecutados y fallidos reejecutados', 17: 'Cumplida (127/127)',
      24: '06-12-2026', 25: '06-12-2026', 26: '06-12-2026', 27: '06-12-2026',
-     29: 'Ambos', 30: 'S. Serrano', 31: 'Ambos', 32: 'S. Serrano'},
+     29: 'Ambos', 30: 'Ambos', 31: 'Lucas Figueroa', 32: 'Ambos'},
  3: {7: 'E-02', 8: 'Producto con datos inválidos', 9: 'Unitaria', 10: 'Automática', 11: 'Muchas entradas límite',
      12: 'E-04', 13: 'Compra con cantidad inválida', 14: 'Unitaria', 15: 'Automática', 16: 'Protege inventario y caja',
      17: 'E-05', 18: 'Compra de producto nuevo', 19: 'Integración', 20: 'Automática', 21: 'Valida el contrato entre módulos',
