@@ -16,6 +16,7 @@ Ambientes:
     Beta -> build de producción servido como sitio estático, por defecto http://localhost:8080
 """
 import argparse
+import os
 import datetime
 import json
 import re
@@ -31,6 +32,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
+
+CLAVE_ADMIN = os.environ.get("COFFEEFLOW_ADMIN_PASSWORD", "lucas2005jwt")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("ciclo")
@@ -115,7 +118,8 @@ class Sesion:
         return "/" + self.d.current_url.split("/", 3)[3] if self.d.current_url.count("/") >= 3 else "/"
 
     # ---- login / navegación
-    def login(self, usuario="admin", clave="1234", esperar=True):
+    def login(self, usuario="admin", clave=None, esperar=True):
+        clave = clave or CLAVE_ADMIN
         self.escribir(self.visible("#usuario"), usuario)
         self.escribir(self.d.find_element(CSS, "#password"), clave)
         self.d.find_element(CSS, "button.login-button").click()
@@ -331,13 +335,13 @@ def ru01(r):
     ruta, flag = s.ruta_actual(), s.ss("coffeeflow_token")
     r.ev(s.shot("AUT-RU-01_1_credenciales_invalidas"))
     t0 = time.perf_counter()
-    s.login("admin", "1234")
+    s.login("admin")
     t = time.perf_counter() - t0
     r.ev(s.shot("AUT-RU-01_2_ingreso_dashboard"))
     ok = error == "Usuario o contraseña incorrectos." and ruta.startswith("/login") and flag is None and t <= 2
     r.fin("Aceptado" if ok else "Rechazado",
           f'Con clave errónea se mostró "{error}", se mantuvo en {ruta} y no se creó sesión '
-          f'(token de sesión = {flag}). Con admin/1234 se abrió el Dashboard en {t:.2f} s.')
+          f'(token de sesión = {flag}). Con la clave correcta se abrió el Dashboard en {t:.2f} s.')
 
 
 @caso("AUT-RU-02", "Alfa")
@@ -532,7 +536,7 @@ def rs04(r):
         productos = s.dashboard()["productos"]
     ok = dash and productos == "8" and not errores
     r.fin("Aceptado" if ok else "Rechazado",
-          f'Con coffeeflow_productos = "{{corrupto" e ingreso con admin/1234: '
+          f'Con coffeeflow_productos = "{{corrupto" e ingreso con el usuario admin: '
           + (f"se mostró el Dashboard con {productos} productos" if dash else f"la pantalla quedó en {ruta} sin mostrar el Dashboard")
           + (f"; errores de consola: {len(errores)} (ej.: …{errores[0][-150:]})." if errores else "; sin errores de consola."))
 
@@ -784,7 +788,7 @@ def ux01(r):
     login = s.textos(".field-error")
     r.ev(s.shot("AUT-UX-01_1_login_campos_vacios"))
     # formulario de producto con nombre en blanco, precio 0 y stock negativo
-    s.login("admin", "1234")
+    s.login("admin")
     s.menu("/productos")
     antes = len(s.filas_productos())
     s.nuevo_producto(nombre="     ", precio="0", stock="-1")
@@ -818,7 +822,7 @@ def ux01(r):
 @caso("AUT-UX-02", "Alfa")
 def ux02(r):
     s = r.sesion(ALFA)
-    s.login("admin", "1234")
+    s.login("admin")
     s.menu("/productos")
     s.filas_productos()
     sin = {"Productos": s.d.execute_script(JS_SIN_NOMBRE)}
@@ -840,7 +844,7 @@ def ux02(r):
 @caso("AUT-UX-03", "Alfa")
 def ux03(r):
     s = r.sesion(ALFA)
-    s.login("admin", "1234")
+    s.login("admin")
     s.menu("/reportes")
     s.w.until(lambda d: len(d.find_elements(CSS, ".filters input[type='date']")) == 2)
     s.consultar_rango("2026-12-31", "2026-01-01")
@@ -858,7 +862,7 @@ def ux03(r):
 @caso("AUT-UX-04", "Alfa")
 def ux04(r):
     s = r.sesion(ALFA)
-    s.login("admin", "1234")
+    s.login("admin")
     res = {}
     for ruta, nombre in (("/productos", "Productos"), ("/ventas", "Nueva venta")):
         s.menu(ruta)
@@ -880,7 +884,7 @@ def ux04(r):
 @caso("AUT-UX-05", "Alfa")
 def ux05(r):
     s = r.sesion(ALFA)
-    s.login("admin", "1234")
+    s.login("admin")
     el = s.visible(".topbar .welcome")
     texto = el.text.strip()
     r.ev(s.shot("AUT-UX-05_1_fecha_barra_superior"))

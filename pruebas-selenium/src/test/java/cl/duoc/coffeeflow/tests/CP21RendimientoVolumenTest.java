@@ -26,7 +26,7 @@ class CP21RendimientoVolumenTest extends BaseTest {
     @Test
     @DisplayName("CP-21.1 Dashboard, Productos, Nueva venta y Reportes cargan en menos de 2 s")
     void vistasCarganEnMenosDeDosSegundos() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         ejecutarScript(
                 "const cat = ['Café', 'Té', 'Pastelería', 'Sándwich', 'Bebida'];"
                         + "const productos = Array.from({ length: 200 }, (_, i) => ({ id: i + 1,"

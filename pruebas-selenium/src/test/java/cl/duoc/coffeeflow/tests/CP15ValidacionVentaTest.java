@@ -24,7 +24,7 @@ class CP15ValidacionVentaTest extends BaseTest {
 
     @BeforeEach
     void iniciarSesion() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
     }
 
     @Test

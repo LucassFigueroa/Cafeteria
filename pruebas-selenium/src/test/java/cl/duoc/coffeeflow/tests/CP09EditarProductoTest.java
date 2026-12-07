@@ -21,7 +21,7 @@ class CP09EditarProductoTest extends BaseTest {
     @Test
     @DisplayName("CP-09.1 Editar 'Latte' precarga el formulario y el cambio persiste tras recargar")
     void editarProductoPersiste() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         new MenuLateral(driver, wait).ir("/productos");
         ProductosPage productos = new ProductosPage(driver, wait);
 

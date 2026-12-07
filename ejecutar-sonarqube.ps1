@@ -125,7 +125,8 @@ Write-Host "Estado del analisis: $($ce.current.status)"
 Paso '7/7 Exportando resultados a resultados-sonar\'
 $metricas = 'bugs,vulnerabilities,code_smells,security_hotspots,coverage,ncloc,duplicated_lines_density,' +
             'reliability_rating,security_rating,sqale_rating,sqale_index,alert_status,' +
-            'software_quality_reliability_issues,software_quality_security_issues,software_quality_maintainability_issues'
+            'software_quality_reliability_issues,software_quality_security_issues,software_quality_maintainability_issues,' +
+            'complexity,cognitive_complexity,functions,files,lines_to_cover,uncovered_lines'
 Invoke-RestMethod -Uri "$SONAR_URL/api/measures/component?component=$PROYECTO&metricKeys=$metricas" -Headers $auth |
     ConvertTo-Json -Depth 10 | Out-File -Encoding utf8 (Join-Path $resultados 'medidas.json')
 Invoke-RestMethod -Uri "$SONAR_URL/api/issues/search?componentKeys=$PROYECTO&ps=500&issueStatuses=OPEN,CONFIRMED" -Headers $auth |

@@ -27,7 +27,7 @@ class CP18LocalizacionTest extends BaseTest {
     @Test
     @DisplayName("CP-18.1 Montos $16.100, fecha dd-mm-aaaa y hora 11:20 en Dashboard y Reportes")
     void formatoMonedaFechaYHora() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         DashboardPage dashboard = new DashboardPage(driver, wait);
         String total = dashboard.ventasDeHoy();
         List<String> horasDashboard = dashboard.columnaUltimasVentas(1);

@@ -36,6 +36,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
  */
 public abstract class BaseTest {
 
+    /** Clave del usuario admin del backend; se puede cambiar con -DclaveAdmin=... */
+    protected static final String CLAVE_ADMIN = propiedad("claveAdmin", "lucas2005jwt");
     private static final String URL_POR_DEFECTO = "http://localhost:4200";
     private static final Path CARPETA_EVIDENCIAS = Paths.get("target", "evidencias");
 

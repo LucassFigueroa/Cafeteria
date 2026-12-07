@@ -20,7 +20,7 @@ class CP13CalculoTotalesTest extends BaseTest {
     @Test
     @DisplayName("CP-13.1 2 Cappuccino + 1 Croissant: subtotales $5.000 y $1.900, total $6.900")
     void calculaSubtotalesYTotal() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         NuevaVentaPage venta = new NuevaVentaPage(driver, wait).abrir();
 
         venta.agregarProducto("Cappuccino", 2);

@@ -1,7 +1,7 @@
 # CoffeeFlow API - Pruebas de carga con JMeter (examen). Requiere el backend en http://localhost:8081.
 #   powershell -ExecutionPolicy Bypass -File .\pruebas-carga\ejecutar-jmeter-api.ps1
 # Escenarios: carga de 50 usuarios (60 s) y estres de 200 usuarios (60 s). Resultados en resultados-api\<escenario>\
-param([string]$Clave = $(if ($env:COFFEEFLOW_ADMIN_PASSWORD) { $env:COFFEEFLOW_ADMIN_PASSWORD } else { '1234' }))
+param([string]$Clave = $(if ($env:COFFEEFLOW_ADMIN_PASSWORD) { $env:COFFEEFLOW_ADMIN_PASSWORD } else { 'lucas2005jwt' }))
 $ErrorActionPreference = 'Stop'
 $raiz    = Split-Path $PSScriptRoot -Parent
 $jmeter  = Join-Path $raiz 'herramientas\apache-jmeter-5.6.3\bin\jmeter.bat'

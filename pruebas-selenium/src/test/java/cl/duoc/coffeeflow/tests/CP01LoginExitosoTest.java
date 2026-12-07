@@ -21,7 +21,7 @@ class CP01LoginExitosoTest extends BaseTest {
     @Test
     @DisplayName("CP-01.1 admin / 1234 autentica, registra la sesion y redirige a /dashboard")
     void credencialesValidasIngresanAlDashboard() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
 
         capturarEvidencia("CP-01_1_login_exitoso");
         assertAll("Inicio de sesion",

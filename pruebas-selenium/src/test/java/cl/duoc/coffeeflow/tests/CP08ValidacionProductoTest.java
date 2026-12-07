@@ -27,7 +27,7 @@ class CP08ValidacionProductoTest extends BaseTest {
 
     @BeforeEach
     void abrirFormulario() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         new MenuLateral(driver, wait).ir("/productos");
         productos = new ProductosPage(driver, wait);
         productos.abrirNuevo();

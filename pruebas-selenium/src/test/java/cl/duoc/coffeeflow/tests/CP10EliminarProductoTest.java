@@ -25,7 +25,7 @@ class CP10EliminarProductoTest extends BaseTest {
 
     @BeforeEach
     void abrirProductos() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         new MenuLateral(driver, wait).ir("/productos");
         productos = new ProductosPage(driver, wait);
     }

@@ -24,7 +24,7 @@ class CP11BuscarFiltrarProductosTest extends BaseTest {
     @Test
     @DisplayName("CP-11.1 Busqueda 'capp'/'CAPP', filtro 'Café' y combinacion 'cro' + 'Café' sin resultados")
     void busquedaYFiltroCombinados() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         new MenuLateral(driver, wait).ir("/productos");
         ProductosPage productos = new ProductosPage(driver, wait);
 

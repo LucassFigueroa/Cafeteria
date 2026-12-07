@@ -22,7 +22,7 @@ class CP07RegistrarProductoTest extends BaseTest {
     @Test
     @DisplayName("CP-07.1 Registrar 'Chai Latte' (Te, $3.200, stock 10) lo agrega al inicio del listado")
     void registrarProductoValido() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         new MenuLateral(driver, wait).ir("/productos");
         ProductosPage productos = new ProductosPage(driver, wait);
 

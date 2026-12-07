@@ -20,7 +20,7 @@ class CP05IndicadoresDashboardTest extends BaseTest {
     @Test
     @DisplayName("CP-05.1 Con las 3 ventas demo del dia muestra $16.100 y 3 ventas")
     void totalesDelDia() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         DashboardPage dashboard = new DashboardPage(driver, wait);
 
         capturarEvidencia("CP-05_1_indicadores_dia");
@@ -33,7 +33,7 @@ class CP05IndicadoresDashboardTest extends BaseTest {
     @Test
     @DisplayName("CP-05.2 Un dia sin ventas muestra $0 y 0 ventas sin errores (valor limite)")
     void diaSinVentas() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         sembrarDatos("coffeeflow_ventas",
                 "[{\"id\":1001,\"fecha\":\"2020-01-15T10:00:00\",\"total\":2500,\"items\":[]}]");
         DashboardPage dashboard = new DashboardPage(driver, wait);

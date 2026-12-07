@@ -28,7 +28,7 @@ class CP17DatosCorruptosTest extends BaseTest {
     @Test
     @DisplayName("CP-17.1 Con coffeeflow_productos corrupto la app carga el Dashboard con datos por defecto")
     void seRecuperaConDatosPorDefecto() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         erroresConsola(); // descarta mensajes previos
 
         ejecutarScript("localStorage.setItem('coffeeflow_productos', '{dato-invalido');");

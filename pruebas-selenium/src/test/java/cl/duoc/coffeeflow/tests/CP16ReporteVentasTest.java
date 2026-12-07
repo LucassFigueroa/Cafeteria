@@ -27,7 +27,7 @@ class CP16ReporteVentasTest extends BaseTest {
 
     @BeforeEach
     void abrirReportes() {
-        new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+        new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         new MenuLateral(driver, wait).ir("/reportes");
         reportes = new ReportesPage(driver, wait);
     }

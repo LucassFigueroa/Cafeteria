@@ -62,7 +62,7 @@ class CP20PortabilidadOfflineTest extends BaseTest {
     /** Ejecuta login (si hace falta) -> venta de 1 Espresso -> reporte del dia. Devuelve el mensaje de la venta. */
     private String flujoVentaYReporte() {
         if (driver.getCurrentUrl().endsWith("/login")) {
-            new LoginPage(driver, wait).iniciarSesion("admin", "1234");
+            new LoginPage(driver, wait).iniciarSesion("admin", CLAVE_ADMIN);
         }
         NuevaVentaPage venta = new NuevaVentaPage(driver, wait).abrir();
         venta.agregarProducto("Espresso", 1);
