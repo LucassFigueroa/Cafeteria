@@ -1,49 +1,245 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="22" failures="0" errors="0" time="0.0351518">
-    <testsuite name="src/app/examen-integracion.spec.ts" timestamp="2026-12-06T23:43:07.395Z" hostname="DESKTOP-7RTV4HI" tests="22" failures="0" errors="0" skipped="0" time="0.0351518">
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-01 un producto nuevo recibe id correlativo y se persiste" time="0.0111509">
+<testsuites name="vitest tests" tests="109" failures="0" errors="0" time="3.4347743">
+    <testsuite name="src/app/app.routes.spec.ts" timestamp="2026-12-07T01:29:26.188Z" hostname="DESKTOP-7RTV4HI" tests="6" failures="0" errors="0" skipped="0" time="0.5591204">
+        <testcase classname="src/app/app.routes.spec.ts" name="PI-01 rutas protegidas (app.routes) &gt; PI-01.1 con sesion activa /productos carga el modulo Productos" time="0.4607195">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-02 editar un producto conserva su id y actualiza los datos" time="0.0015828">
+        <testcase classname="src/app/app.routes.spec.ts" name="PI-01 rutas protegidas (app.routes) &gt; PI-01.2 una ruta desconocida redirige a /login" time="0.0510201">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-03 eliminar un producto lo quita del catálogo persistido" time="0.0014365">
+        <testcase classname="src/app/app.routes.spec.ts" name="PI-01 rutas protegidas (app.routes) &gt; PI-01.3 sin sesion /dashboard redirige a /login" time="0.0127667">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-04 el servicio rechaza un producto con precio negativo" time="0.0012706">
+        <testcase classname="src/app/app.routes.spec.ts" name="PI-01 rutas protegidas (app.routes) &gt; PI-01.3 sin sesion /productos redirige a /login" time="0.0148699">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-05 el servicio rechaza un producto con stock negativo" time="0.001191">
+        <testcase classname="src/app/app.routes.spec.ts" name="PI-01 rutas protegidas (app.routes) &gt; PI-01.3 sin sesion /ventas redirige a /login" time="0.0096813">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-06 el servicio rechaza un producto con nombre vacío" time="0.0010093">
+        <testcase classname="src/app/app.routes.spec.ts" name="PI-01 rutas protegidas (app.routes) &gt; PI-01.3 sin sesion /reportes redirige a /login" time="0.0076149">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-07 el servicio rechaza un nombre duplicado dentro de la misma categoría" time="0.0010797">
+    </testsuite>
+    <testsuite name="src/app/examen-integracion.spec.ts" timestamp="2026-12-07T01:29:26.193Z" hostname="DESKTOP-7RTV4HI" tests="22" failures="0" errors="0" skipped="0" time="0.1057622">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-01 un producto nuevo recibe id correlativo y se persiste" time="0.0229367">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-08 una venta sin ítems es rechazada" time="0.0011856">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-02 editar un producto conserva su id y actualiza los datos" time="0.003493">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-09 el total de la venta es la suma de precio por cantidad" time="0.0014726">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-03 eliminar un producto lo quita del catálogo persistido" time="0.0034943">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-10 una venta con cantidad cero es rechazada" time="0.0011935">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-04 el servicio rechaza un producto con precio negativo" time="0.0030513">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-11 una venta con cantidad negativa es rechazada y no altera el stock" time="0.0009648">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-05 el servicio rechaza un producto con stock negativo" time="0.0026696">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-12 una venta con cantidad decimal es rechazada" time="0.0009276">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-06 el servicio rechaza un producto con nombre vacío" time="0.0023809">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-13 un producto recién ingresado puede venderse y su stock se descuenta" time="0.0009558">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de productos &gt; EX-07 el servicio rechaza un nombre duplicado dentro de la misma categoría" time="0.0026672">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-14 no se puede vender más que el stock ingresado y nada se descuenta" time="0.000934">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-08 una venta sin ítems es rechazada" time="0.0030557">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-15 un producto desactivado no puede venderse" time="0.0009517">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-09 el total de la venta es la suma de precio por cantidad" time="0.0194208">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-16 un producto eliminado no puede venderse" time="0.000869">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-10 una venta con cantidad cero es rechazada" time="0.0030962">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-17 editar el precio no modifica las ventas ya registradas y sí las nuevas" time="0.001018">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-11 una venta con cantidad negativa es rechazada y no altera el stock" time="0.0026504">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-18 eliminar un producto conserva el detalle histórico de sus ventas" time="0.0008874">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Unitarias del módulo de ingreso de compra &gt; EX-12 una venta con cantidad decimal es rechazada" time="0.0025368">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-19 la misma línea repetida se acumula contra el stock disponible" time="0.0008501">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-13 un producto recién ingresado puede venderse y su stock se descuenta" time="0.0021101">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-20 reducir el stock desde el catálogo afecta la siguiente venta" time="0.0009348">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-14 no se puede vender más que el stock ingresado y nada se descuenta" time="0.0057592">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-21 la venta queda persistida junto con el nuevo stock" time="0.0008611">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-15 un producto desactivado no puede venderse" time="0.0029349">
         </testcase>
-        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-22 una venta con un ítem inválido no descuenta stock de los ítems válidos" time="0.0007992">
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-16 un producto eliminado no puede venderse" time="0.0028006">
+        </testcase>
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-17 editar el precio no modifica las ventas ya registradas y sí las nuevas" time="0.0027964">
+        </testcase>
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-18 eliminar un producto conserva el detalle histórico de sus ventas" time="0.003106">
+        </testcase>
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-19 la misma línea repetida se acumula contra el stock disponible" time="0.0025035">
+        </testcase>
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-20 reducir el stock desde el catálogo afecta la siguiente venta" time="0.0040857">
+        </testcase>
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-21 la venta queda persistida junto con el nuevo stock" time="0.0030879">
+        </testcase>
+        <testcase classname="src/app/examen-integracion.spec.ts" name="Examen - módulo productos y módulo compra &gt; Integración entre productos y compra &gt; EX-22 una venta con un ítem inválido no descuenta stock de los ítems válidos" time="0.0021224">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/uat-parcial3.spec.ts" timestamp="2026-12-07T01:29:26.201Z" hostname="DESKTOP-7RTV4HI" tests="14" failures="0" errors="0" skipped="0" time="0.5713468">
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.1 un nombre formado solo por espacios no se guarda (DEF-08)" time="0.2199573">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.2 no guarda con precio con decimales: CLP y unidades son enteros (DEF-09)" time="0.0369769">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.2 no guarda con stock con decimales: CLP y unidades son enteros (DEF-09)" time="0.0328368">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.3 al guardar con datos invalidos se explica cada error junto al campo (DEF-10)" time="0.048201">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.4 un formulario correcto no muestra mensajes de error" time="0.0395986">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.5 los botones de solo icono tienen nombre accesible (DEF-11)" time="0.0294695">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.6 el modulo ofrece ayuda para quien lo usa por primera vez (DEF-12)" time="0.0189334">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Productos: prevencion de errores y mensajes claros (UAT-01, UAT-02, UAT-06) &gt; UAT-P3.12 cada campo tiene su etiqueta asociada y la busqueda tiene nombre (DEF-11, SonarQube S6853)" time="0.0234915">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Login: campos obligatorios explicados (UAT-01) &gt; UAT-P3.7 con usuario y contrasena vacios se indica que campo falta (DEF-10)" time="0.0602368">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Reportes: rango de fechas invertido (UAT-03) &gt; UAT-P3.8 si Desde es posterior a Hasta se avisa en lugar de mostrar &quot;no hay ventas&quot; (DEF-13)" time="0.0173402">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Reportes: rango de fechas invertido (UAT-03) &gt; UAT-P3.9 un rango valido no muestra aviso" time="0.0083132">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Reportes: rango de fechas invertido (UAT-03) &gt; UAT-P3.13 las fechas Desde y Hasta tienen su etiqueta asociada (DEF-11, SonarQube S6853)" time="0.0067133">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Nueva venta: ayuda y acciones identificables (UAT-02, UAT-04) &gt; UAT-P3.10 muestra una ayuda de tres pasos para registrar una venta (DEF-12)" time="0.0148084">
+        </testcase>
+        <testcase classname="src/app/uat-parcial3.spec.ts" name="UAT-P3 Nueva venta: ayuda y acciones identificables (UAT-02, UAT-04) &gt; UAT-P3.11 los botones del pedido indican producto y accion (DEF-11)" time="0.0123321">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/core/guards/auth.guard.spec.ts" timestamp="2026-12-07T01:29:26.204Z" hostname="DESKTOP-7RTV4HI" tests="5" failures="0" errors="0" skipped="0" time="0.0619379">
+        <testcase classname="src/core/guards/auth.guard.spec.ts" name="PU-06 authGuard (core/guards) &gt; PU-06.1 con token que el servidor acepta permite el acceso" time="0.0390913">
+        </testcase>
+        <testcase classname="src/core/guards/auth.guard.spec.ts" name="PU-06 authGuard (core/guards) &gt; PU-06.2 sin token redirige a /login sin consultar al servidor" time="0.006493">
+        </testcase>
+        <testcase classname="src/core/guards/auth.guard.spec.ts" name="PU-06 authGuard (core/guards) &gt; PU-06.3 la bandera antigua coffeeflow_logged=&quot;true&quot; ya no da acceso (DEF-05)" time="0.0038716">
+        </testcase>
+        <testcase classname="src/core/guards/auth.guard.spec.ts" name="PU-06 authGuard (core/guards) &gt; PU-06.4 un token falsificado (el servidor responde 401) deniega y borra el token" time="0.0054209">
+        </testcase>
+        <testcase classname="src/core/guards/auth.guard.spec.ts" name="PU-06 authGuard (core/guards) &gt; PU-06.5 si el servidor no responde se deniega el acceso (falla cerrada)" time="0.0040178">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/core/services/auth.service.spec.ts" timestamp="2026-12-07T01:29:26.205Z" hostname="DESKTOP-7RTV4HI" tests="6" failures="0" errors="0" skipped="0" time="0.0759706">
+        <testcase classname="src/core/services/auth.service.spec.ts" name="PU-07 AuthService &gt; PU-07.1 un login correcto guarda el token en sessionStorage (no en localStorage)" time="0.0522121">
+        </testcase>
+        <testcase classname="src/core/services/auth.service.spec.ts" name="PU-07 AuthService &gt; PU-07.2 401 devuelve el mensaje de credenciales incorrectas" time="0.0050419">
+        </testcase>
+        <testcase classname="src/core/services/auth.service.spec.ts" name="PU-07 AuthService &gt; PU-07.3 429 informa el bloqueo temporal por intentos fallidos" time="0.0047293">
+        </testcase>
+        <testcase classname="src/core/services/auth.service.spec.ts" name="PU-07 AuthService &gt; PU-07.4 sin conexion con el servidor se informa un error distinto de credenciales" time="0.0050046">
+        </testcase>
+        <testcase classname="src/core/services/auth.service.spec.ts" name="PU-07 AuthService &gt; PU-07.5 cerrarSesion elimina el token" time="0.0031708">
+        </testcase>
+        <testcase classname="src/core/services/auth.service.spec.ts" name="PU-07 AuthService &gt; PU-07.6 el codigo compilado del servicio no contiene credenciales embebidas (DEF-06)" time="0.0034705">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/core/services/cafeteria.service.spec.ts" timestamp="2026-12-07T01:29:26.206Z" hostname="DESKTOP-7RTV4HI" tests="20" failures="0" errors="0" skipped="0" time="0.1326024">
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-02 carga de datos &gt; PU-02.1 sin datos guardados carga 8 productos y 3 ventas demo y los persiste" time="0.0230022">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-02 carga de datos &gt; PU-02.2 con datos guardados los reutiliza en lugar de los datos demo" time="0.0044481">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-02 carga de datos &gt; PU-02.3 con datos corruptos en localStorage se recupera con los datos demo" time="0.0045845">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-03 CRUD de productos &gt; PU-03.1 crearProducto asigna id = max + 1, lo agrega al inicio y lo persiste" time="0.0034354">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-03 CRUD de productos &gt; PU-03.2 crearProducto sin productos previos asigna id 1" time="0.0025968">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-03 CRUD de productos &gt; PU-03.3 actualizarProducto modifica solo el producto indicado y conserva su id" time="0.0037931">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-03 CRUD de productos &gt; PU-03.4 eliminarProducto quita el producto del estado y del almacenamiento" time="0.0026093">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.1 rechaza una venta sin items" time="0.0026721">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.2 rechaza un producto inexistente" time="0.0199254">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.3 rechaza un producto desactivado sin descontar stock" time="0.002727">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.4 rechaza una cantidad mayor al stock (valor limite stock + 1)" time="0.0029272">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.5 acepta vender exactamente el stock disponible (valor limite) y deja stock 0" time="0.0035855">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.6 calcula subtotales y total, asigna id correlativo y descuenta stock" time="0.0052104">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.7 persiste la venta y el stock en localStorage" time="0.0029695">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.8 registra la fecha en formato local aaaa-mm-ddTHH:mm:ss" time="0.0023928">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-04 registrarVenta &gt; PU-04.9 con el mismo producto repetido valida y descuenta la cantidad acumulada" time="0.002182">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-05 ventasEntre &gt; PU-05.1 incluye los extremos del rango y ordena de la mas reciente a la mas antigua" time="0.030079">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-05 ventasEntre &gt; PU-05.2 filtra por un unico dia" time="0.0027152">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-05 ventasEntre &gt; PU-05.3 sin fechas devuelve todas las ventas" time="0.0041819">
+        </testcase>
+        <testcase classname="src/core/services/cafeteria.service.spec.ts" name="CafeteriaService &gt; PU-05 ventasEntre &gt; PU-05.4 un rango sin ventas o invertido devuelve una lista vacia" time="0.0035081">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/dashboard/dashboard.spec.ts" timestamp="2026-12-07T01:29:26.210Z" hostname="DESKTOP-7RTV4HI" tests="4" failures="0" errors="0" skipped="0" time="0.2662182">
+        <testcase classname="src/app/features/dashboard/dashboard.spec.ts" name="PI-06 Dashboard &gt; PI-06.1 con los datos demo muestra $16.100 y 3 ventas del dia" time="0.1997572">
+        </testcase>
+        <testcase classname="src/app/features/dashboard/dashboard.spec.ts" name="PI-06 Dashboard &gt; PI-06.2 stock bajo incluye stock 4 y 5 (limite) pero no 6 ni productos inactivos" time="0.0248036">
+        </testcase>
+        <testcase classname="src/app/features/dashboard/dashboard.spec.ts" name="PI-06 Dashboard &gt; PI-06.3 la tabla muestra solo las 5 ultimas ventas y se actualiza al registrar una venta" time="0.025662">
+        </testcase>
+        <testcase classname="src/app/features/dashboard/dashboard.spec.ts" name="PI-06 Dashboard &gt; PI-06.4 un dia sin ventas muestra total $0 y 0 ventas sin errores" time="0.0135406">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/utils/formato.spec.ts" timestamp="2026-12-07T01:29:26.210Z" hostname="DESKTOP-7RTV4HI" tests="5" failures="0" errors="0" skipped="0" time="0.0874644">
+        <testcase classname="src/app/shared/utils/formato.spec.ts" name="PU-01 formato (localizacion es-CL) &gt; PU-01.1 formatoCLP usa separador de miles y no muestra decimales" time="0.0734369">
+        </testcase>
+        <testcase classname="src/app/shared/utils/formato.spec.ts" name="PU-01 formato (localizacion es-CL) &gt; PU-01.2 formatoCLP redondea montos con decimales (CLP no usa centavos)" time="0.0007423">
+        </testcase>
+        <testcase classname="src/app/shared/utils/formato.spec.ts" name="PU-01 formato (localizacion es-CL) &gt; PU-01.3 formatoCLP con valor limite 0" time="0.0005259">
+        </testcase>
+        <testcase classname="src/app/shared/utils/formato.spec.ts" name="PU-01 formato (localizacion es-CL) &gt; PU-01.4 formatoFecha devuelve dd-mm-aaaa" time="0.0092918">
+        </testcase>
+        <testcase classname="src/app/shared/utils/formato.spec.ts" name="PU-01 formato (localizacion es-CL) &gt; PU-01.5 formatoHora devuelve HH:mm en formato 24 horas" time="0.0010021">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/auth/login/login.spec.ts" timestamp="2026-12-07T01:29:26.211Z" hostname="DESKTOP-7RTV4HI" tests="6" failures="0" errors="0" skipped="0" time="0.3268454">
+        <testcase classname="src/app/features/auth/login/login.spec.ts" name="PI-02 Login &gt; PI-02.0 el formulario inicia vacio: no hay usuario ni contraseña precargados ni caja &quot;Usuario demo&quot; (DEF-06)" time="0.226938">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.spec.ts" name="PI-02 Login &gt; PI-02.1 credenciales validas piden el token al servidor, lo guardan y navegan a /dashboard" time="0.0221572">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.spec.ts" name="PI-02 Login &gt; PI-02.2 credenciales invalidas (401) muestran el error en pantalla y no crean sesion" time="0.0254371">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.spec.ts" name="PI-02 Login &gt; PI-02.3 campos vacios invalidan el formulario y no se llama al servidor" time="0.0161591">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.spec.ts" name="PI-02 Login &gt; PI-02.4 el campo contraseña se renderiza oculto (type=password) (RNF-06)" time="0.0170579">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.spec.ts" name="PI-02 Login &gt; PI-02.5 el error del servidor aparece solo, sin forzar la deteccion de cambios (app zoneless)" time="0.0167593">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/productos/producto-list/producto-list.spec.ts" timestamp="2026-12-07T01:29:26.212Z" hostname="DESKTOP-7RTV4HI" tests="9" failures="0" errors="0" skipped="0" time="0.4975262">
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.1 guardar un producto valido lo crea en el servicio y cierra el modal" time="0.2674762">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.2 no guarda con nombre vacio (validaciones del formulario)" time="0.0378754">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.2 no guarda con precio 0 (validaciones del formulario)" time="0.0401841">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.2 no guarda con precio negativo (validaciones del formulario)" time="0.0258811">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.2 no guarda con stock negativo (validaciones del formulario)" time="0.0258192">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.3 acepta los valores limite validos precio 1 y stock 0" time="0.0236504">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.4 editar precarga el formulario y actualiza el producto persistido" time="0.0210654">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.5 eliminar solo borra cuando el usuario confirma" time="0.0264099">
+        </testcase>
+        <testcase classname="src/app/features/productos/producto-list/producto-list.spec.ts" name="PI-04 ProductoList &gt; PI-04.6 la busqueda y el filtro de categoria se combinan" time="0.0267962">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/reportes/reporte-ventas/reporte-ventas.spec.ts" timestamp="2026-12-07T01:29:26.214Z" hostname="DESKTOP-7RTV4HI" tests="4" failures="0" errors="0" skipped="0" time="0.2678602">
+        <testcase classname="src/app/features/reportes/reporte-ventas/reporte-ventas.spec.ts" name="PI-05 ReporteVentas &gt; PI-05.1 calcula ventas, ingresos, productos vendidos y producto mas vendido del periodo" time="0.1889368">
+        </testcase>
+        <testcase classname="src/app/features/reportes/reporte-ventas/reporte-ventas.spec.ts" name="PI-05 ReporteVentas &gt; PI-05.2 muestra fecha dd-mm-aaaa y el detalle expandible de la venta" time="0.0409638">
+        </testcase>
+        <testcase classname="src/app/features/reportes/reporte-ventas/reporte-ventas.spec.ts" name="PI-05 ReporteVentas &gt; PI-05.3 un rango sin ventas muestra totales en 0 y &quot;Sin datos&quot;" time="0.0192437">
+        </testcase>
+        <testcase classname="src/app/features/reportes/reporte-ventas/reporte-ventas.spec.ts" name="PI-05 ReporteVentas &gt; PI-05.4 un rango invertido (desde &gt; hasta) no muestra ventas" time="0.0162586">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" timestamp="2026-12-07T01:29:26.214Z" hostname="DESKTOP-7RTV4HI" tests="8" failures="0" errors="0" skipped="0" time="0.4821196">
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.1 la grilla muestra solo productos activos" time="0.2847855">
+        </testcase>
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.2 agregar respeta el stock: la 5.a unidad de un producto con stock 4 se rechaza" time="0.0314149">
+        </testcase>
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.3 el total del carrito suma precio x cantidad y se muestra en CLP" time="0.0518063">
+        </testcase>
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.4 disminuir hasta 0 quita el item del carrito" time="0.0255595">
+        </testcase>
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.5 confirmar venta registra la transaccion, descuenta stock, persiste y vacia el carrito" time="0.0255671">
+        </testcase>
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.6 confirmar con el carrito vacio muestra un error y no registra ventas" time="0.0207065">
+        </testcase>
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.7 si el producto se desactiva despues de agregarlo, la venta se rechaza" time="0.0221702">
+        </testcase>
+        <testcase classname="src/app/features/ventas/nueva-venta/nueva-venta.spec.ts" name="PI-03 NuevaVenta &gt; PI-03.8 el buscador filtra por nombre sin distinguir mayusculas" time="0.017731">
         </testcase>
     </testsuite>
 </testsuites>
